@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level_ui.gd" id="1_levelui"]
+
+[node name="LevelUI" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_levelui")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TimeLabel" type="Label" parent="Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 20.0
+offset_bottom = 63.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "00:00.000"
+horizontal_alignment = 1
+
+[node name="DashBar" type="ProgressBar" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -140.0
+offset_right = 90.0
+offset_bottom = -40.0
+grow_vertical = 0
+max_value = 1.0
+step = 0.001
+value = 1.0
+fill_mode = 3
+show_percentage = false
+
+[node name="EndScreen" type="VBoxContainer" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="FinalTimeLabel" type="Label" parent="Root/EndScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Time: 00:00.000"
+horizontal_alignment = 1
+
+[node name="StarsLabel" type="Label" parent="Root/EndScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Stars: 0/3"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Root/EndScreen"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="Root/EndScreen/Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Restart"
+
+[node name="MapSelectionButton" type="Button" parent="Root/EndScreen/Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Go back to
+Map Selector"
+
+[node name="ContinueButton" type="Button" parent="Root/EndScreen/Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Go to next"
+
+[node name="PauseButton" type="Button" parent="Root"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 96.0
+offset_bottom = 56.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "Pause"
+
+[node name="PauseMenu" type="Control" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Menu" type="VBoxContainer" parent="Root/PauseMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PausedLabel" type="Label" parent="Root/PauseMenu/Menu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Root/PauseMenu/Menu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Resume"
+
+[node name="MapButton" type="Button" parent="Root/PauseMenu/Menu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Go to map selection"

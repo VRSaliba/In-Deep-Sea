@@ -44,10 +44,33 @@ preview_skin = "Default"
 preview_animation = "-- Empty --"
 preview_frame = false
 preview_time = 0.0
+process_priority = 1
 position = Vector2(10, 125)
 scale = Vector2(0.1, 0.1)
 
-[node name="Marker2D" type="Marker2D" parent="ArmPivot" unique_id=378255397]
+[node name="ShoulderBone" type="SpineBoneNode" parent="ArmPivot/Arm" unique_id=191841192]
+bone_name = "upperarm_l"
+show_behind_parent = true
+position = Vector2(-108.58773, -1285.0986)
+rotation = 1.0336363
+scale = Vector2(0.9999999, 0.9999999)
+
+[node name="HandBone" type="SpineBoneNode" parent="ArmPivot/Arm" unique_id=1187236442]
+bone_name = "hand_l"
+show_behind_parent = true
+position = Vector2(274.03976, -1111.4)
+rotation = -0.913847
+scale = Vector2(0.99999964, 1)
+
+[node name="GunBone" type="SpineBoneNode" parent="ArmPivot/Arm" unique_id=1226073107]
+bone_name = "arpao"
+show_behind_parent = true
+position = Vector2(324.02573, -1297.7681)
+rotation = -1.317315
+scale = Vector2(0.9999998, 0.9999999)
+
+[node name="Muzzle" type="Marker2D" parent="ArmPivot/Arm/GunBone" unique_id=1418001250]
+position = Vector2(459, 0)
 
 [node name="CleitinhoInDeepSea" type="SpineSprite" parent="." unique_id=875455016]
 skeleton_data_res = SubResource("SpineSkeletonDataResource_x07em")
@@ -58,74 +81,17 @@ preview_time = 0.0
 position = Vector2(0, 85)
 scale = Vector2(0.1, 0.1)
 
+[node name="ShoulderBone" type="SpineBoneNode" parent="CleitinhoInDeepSea" unique_id=1329434697]
+bone_name = "upperarm_l"
+show_behind_parent = true
+position = Vector2(-108.58769, -1285.0986)
+rotation = 1.1406554
+scale = Vector2(1, 0.9999998)
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=649698288]
 zoom = Vector2(0.3, 0.3)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
-
-[node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=400826677]
-
-[node name="MarginContainer" type="MarginContainer" parent="Camera2D/CanvasLayer" unique_id=538971363]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Camera2D/CanvasLayer/MarginContainer" unique_id=1197428849]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Camera2D/CanvasLayer/MarginContainer/VBoxContainer" unique_id=377760910]
-custom_minimum_size = Vector2(0, 200)
-layout_mode = 2
-
-[node name="Level Time" type="Label" parent="Camera2D/CanvasLayer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=2060990296]
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 45)
-horizontal_alignment = 1
-
-[node name="Label" type="Label" parent="Camera2D/CanvasLayer/MarginContainer/VBoxContainer" unique_id=1163452916]
-layout_mode = 2
-horizontal_alignment = 1
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Camera2D/CanvasLayer/MarginContainer/VBoxContainer" unique_id=1338109462]
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 50)
-offset_transform_visual_only = false
-alignment = 1
-
-[node name="Restart Button" type="Button" parent="Camera2D/CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=223972215]
-layout_mode = 2
-text = "Restart"
-
-[node name="MapSelectionButton" type="Button" parent="Camera2D/CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=21157700]
-layout_mode = 2
-text = "Go back to 
-Map Selector"
-
-[node name="Continue Button" type="Button" parent="Camera2D/CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1947674047]
-layout_mode = 2
-text = "Go to next"
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="Camera2D/CanvasLayer/MarginContainer/VBoxContainer" unique_id=1018399393]
-layout_mode = 2
-offset_transform_enabled = true
-mouse_filter = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Camera2D/CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1126326749]
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(100, 200)
-
-[node name="ProgressBar" type="ProgressBar" parent="Camera2D/CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=2100062696]
-custom_minimum_size = Vector2(50, 100)
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 8
-fill_mode = 3
-show_percentage = false
 
 [node name="Harpoon" type="Sprite2D" parent="." unique_id=1057439416]
 visible = false
@@ -134,6 +100,3 @@ texture = ExtResource("4_qlg0r")
 offset = Vector2(450, 90)
 
 [connection signal="timeout" from="Dash Cooldown" to="." method="_on_dash_cooldown_timeout"]
-[connection signal="pressed" from="Camera2D/CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Restart Button" to="." method="_on_restart_button_pressed"]
-[connection signal="pressed" from="Camera2D/CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MapSelectionButton" to="." method="_on_map_selection_button_pressed"]
-[connection signal="pressed" from="Camera2D/CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Continue Button" to="." method="_on_continue_button_pressed"]

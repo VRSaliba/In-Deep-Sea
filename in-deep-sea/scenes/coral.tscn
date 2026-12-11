@@ -116,11 +116,12 @@ animations = [{
 "speed": 1.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_x07em"]
-radius = 169.99998
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ycko3"]
+radius = 47.499996
+height = 319.99997
 
 [node name="Ourico do mar" type="Area2D" unique_id=1022729656]
-scale = Vector2(0.15, 0.15)
+scale = Vector2(0.38, 0.38)
 script = ExtResource("1_q64d5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=93299714]
@@ -128,6 +129,7 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_x07em")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=391376308]
-shape = SubResource("CircleShape2D_x07em")
+position = Vector2(0, 24.999998)
+shape = SubResource("CapsuleShape2D_ycko3")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

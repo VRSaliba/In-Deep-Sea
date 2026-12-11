@@ -40,14 +40,14 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kcfq5"]
-size = Vector2(51, 27)
+size = Vector2(74, 27)
 
 [node name="Geiser" type="Area2D" unique_id=1558977942]
 script = ExtResource("1_610ce")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1093452951]
 position = Vector2(0, -156)
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_46gv6")
 
 [node name="Jump collision" type="CollisionShape2D" parent="." unique_id=109966744]

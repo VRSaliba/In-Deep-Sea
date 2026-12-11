@@ -3,13 +3,8 @@ class_name Player
 
 @onready var camera: Camera2D = $Camera2D
 
-@onready var end_level_ui: CanvasLayer = $Camera2D/CanvasLayer
-@onready var current_level_time_label: Label = $"Camera2D/CanvasLayer/MarginContainer/VBoxContainer/VBoxContainer/Level Time"
-@onready var final_level_time_label: Label = $"Camera2D/CanvasLayer/MarginContainer/VBoxContainer/Final Level Time"
-@onready var buttons_box_container: HBoxContainer = $Camera2D/CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer
-
-var level_completed: bool = false
-var level_time: float = 0
+# The HUD (LevelUI) listens to this; the player no longer knows about any UI nodes.
+signal dash_ratio_changed(ratio: float)
 
 # The body and the arm are two separate Spine skeletons.
 # Adjust the paths to match your scene tree.
@@ -18,6 +13,46 @@ var level_time: float = 0
 @onready var arm: SpineSprite = $ArmPivot/Arm               # The arm skeleton; its origin sits on the pivot
 
 @onready var harpoon: Sprite2D = $Harpoon
+
+# SpineBoneNode that follows the gun bone ("arpao") of the arm skeleton, and the tip of the gun.
+# The rope leaves from the muzzle, and the gun's direction is used to aim the arm.
+@onready var gun_bone: Node2D = $ArmPivot/Arm/GunBone
+@onready var muzzle: Marker2D = $ArmPivot/Arm/GunBone/Muzzle
+
+# Bone nodes of the ARM skeleton: shoulder and hand (the line between them is the direction of the arm)
+@onready var shoulder_bone: Node2D = $ArmPivot/Arm/ShoulderBone
+@onready var hand_bone: Node2D = $ArmPivot/Arm/HandBone
+# Shoulder bone of the BODY skeleton: the arm is attached to it, so the shoulder follows the body's animations
+@onready var body_shoulder_bone: Node2D = $CleitinhoInDeepSea/ShoulderBone
+
+# While hooked, the arm (and the gun) are turned to point exactly at the hook, whatever the animation
+# does. These control how fast that blends in and out.
+@export var hook_aim_blend_speed := 12.0
+var hook_aim_blend := 0.0
+
+# Smooths the arm's aim angle (the mouse position in the world shakes a little while the camera
+# moves). Higher = follows the mouse tighter, lower = smoother. 0 turns smoothing off.
+@export var aim_smoothing_speed := 40.0
+var aim_angle_smoothed := 0.0
+var aim_angle_ready := false
+const FACING_DEADZONE := 6.0  # px: the mouse/hook has to be this far to one side to turn the body
+
+# The hand turns the gun until it is parallel to the arm. This limits how far it may turn (degrees).
+@export var max_gun_extra_rotation := 90.0
+var gun_spine_bone  # SpineBone of the gun ("arpao"), rotated from code
+var gun_pose_getter := ""   # method that gives the object holding the rotation ("" = the bone itself)
+var gun_rot_get := ""
+var gun_rot_set := ""
+var gun_setup_rotation := 0.0
+var gun_extra_rotation := 0.0
+
+# The harpoon sitting in the gun is the "seta" slot/attachment; it is hidden while the harpoon is hooked
+const GUN_ARROW_SLOT := "seta"
+const GUN_ARROW_ATTACHMENT := "seta"
+
+# Where the muzzle is relative to the player's origin (updated every rendered frame).
+# The rope physics uses it too, so the rope really starts at the muzzle.
+var rope_origin_offset := Vector2.ZERO
 
 # ============================================================
 #  MOVEMENT
@@ -51,7 +86,6 @@ var level_time: float = 0
 @export var dash_push_factor := 0.8
 @export var dash_falloff_speed := 1500.0
 @onready var dash_cooldown: Timer = $"Dash Cooldown"
-@onready var dash_bar: ProgressBar = $Camera2D/CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/ProgressBar
 @export var dash_cooldown_ground := 0.35
 @export var dash_cooldown_air := 1.0
 
@@ -126,8 +160,6 @@ var anim_state := AnimState.NONE
 
 var base_scale := Vector2.ONE        # Body scale without the left/right flip
 var arm_base_scale := Vector2.ONE    # Arm scale without the up/down flip
-var arm_pivot_base_x := 0.0          # Pivot x while facing right
-var arm_base_position := Vector2.ZERO  # Arm position inside the pivot while pointing right
 var jump_anim_active := false        # True after a real jump, until the player lands
 
 # ============================================================
@@ -156,7 +188,7 @@ var curr_pos := Vector2.ZERO
 var dead := false
 
 func _ready() -> void:
-	hide_end_level_ui()
+	add_to_group("player")
 
 	GlobalSignals.player_died.connect(die)
 	GlobalSignals.trampoline_collided.connect(step_on_trampoline)
@@ -180,24 +212,63 @@ func _ready() -> void:
 
 	base_scale = Vector2(absf(spine.scale.x), spine.scale.y)
 	arm_base_scale = Vector2(arm.scale.x, absf(arm.scale.y))
-	arm_pivot_base_x = arm_pivot.position.x
-	arm_base_position = arm.position
 
 	# The arm is rotated and flipped from _process, so physics interpolation must not smooth it
 	arm_pivot.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 
-	dash_bar.max_value = 1.0
-	dash_bar.value = 1.0
-	_update_dash_bar_color()
+	# Rotating the gun bone has to happen after the animation is applied and before
+	# the final bone positions are calculated, otherwise the animation overwrites it
+	_setup_gun_rotation()
+	if gun_spine_bone:
+		arm.before_world_transforms_change.connect(_on_arm_before_world_transforms_change)
+	# Update order every frame: body skeleton (0) -> arm skeleton (1) -> bone nodes (1-2) -> the player (10).
+	# The player goes last, so the arm and the rope are placed from this frame's bone positions.
+	process_priority = 10
 
-func hide_end_level_ui() -> void:
-	final_level_time_label.hide()
-	buttons_box_container.hide()
+	dash_ratio_changed.emit(1.0)
 
-func show_end_level_ui() -> void:
-	end_level_ui.show()
-	final_level_time_label.show()
-	buttons_box_container.show()
+# The method names for a bone's rotation differ between spine-godot versions (the 4.3 runtime
+# moved them into pose objects), so this looks for a working pair instead of assuming one.
+func _setup_gun_rotation() -> void:
+	var skeleton := arm.get_skeleton()
+	if skeleton == null:
+		return
+	var bone = skeleton.find_bone("arpao")
+	if bone == null:
+		push_warning("Gun bone 'arpao' not found in the arm skeleton")
+		return
+
+	var holder_getters := ["get_applied_pose", "get_pose", "get_local_pose", ""]
+	var rotation_pairs := [
+		["get_rotation", "set_rotation"],
+		["get_local_rotation", "set_local_rotation"],
+		["get_applied_rotation", "set_applied_rotation"],
+	]
+	for getter in holder_getters:
+		var holder = bone if getter == "" else (bone.call(getter) if bone.has_method(getter) else null)
+		if holder == null:
+			continue
+		for pair in rotation_pairs:
+			if holder.has_method(pair[0]) and holder.has_method(pair[1]):
+				gun_spine_bone = bone
+				gun_pose_getter = getter
+				gun_rot_get = pair[0]
+				gun_rot_set = pair[1]
+				gun_setup_rotation = holder.call(gun_rot_get)
+				return
+
+	# Nothing matched: list what the bone offers, so the right names can be added above
+	var names: Array = []
+	for m in bone.get_method_list():
+		names.append(m["name"])
+	push_warning("Couldn't find how to rotate a SpineBone. The gun won't be turned parallel to the arm. Methods on SpineBone: %s" % ", ".join(names))
+
+func _on_arm_before_world_transforms_change(_sprite) -> void:
+	if gun_spine_bone == null:
+		return
+	var holder = gun_spine_bone if gun_pose_getter == "" else gun_spine_bone.call(gun_pose_getter)
+	if holder:
+		holder.call(gun_rot_set, gun_setup_rotation + gun_extra_rotation)
 
 func die() -> void:
 	if dead:
@@ -212,27 +283,40 @@ func die() -> void:
 	get_tree().reload_current_scene()
 
 func _process(delta: float) -> void:
-	#current_level_time_label.text = "%02d:%02d.%03d" % [minutes, seconds, milliseconds]
-	
-	if not level_completed:
-		level_time += delta
+	# The player is drawn at draw_pos (physics-interpolated), but global_position is the raw
+	# physics position. The mouse and the hook are in on-screen coordinates, so anything
+	# compared with them has to use the drawn position, i.e. raw position + interp_offset.
+	var draw_pos := prev_pos.lerp(curr_pos, Engine.get_physics_interpolation_fraction())
+	var interp_offset := draw_pos - global_position
 
-	var t := Engine.get_physics_interpolation_fraction()
-	var draw_pos := prev_pos.lerp(curr_pos, t)
-
-	if is_grappling:
-		rope.set_point_position(0, draw_pos)
-		rope.set_point_position(1, grapple_anchor)
-		harpoon.global_position = grapple_anchor
-		_update_rope_look(draw_pos, delta)
+	_update_facing(interp_offset)
+	_update_arm_and_rope(delta, interp_offset)
 
 	# --- Dash cooldown bar ---
 	if not can_dash and not dash_cooldown.is_stopped():
-		dash_bar.value = 1.0 - (dash_cooldown.time_left / dash_cooldown_total)
-	_update_dash_bar_color()
+		dash_ratio_changed.emit(1.0 - (dash_cooldown.time_left / dash_cooldown_total))
 
-	_update_facing()
-	_update_arm_aim(draw_pos)
+func _update_arm_and_rope(delta: float, interp_offset: Vector2) -> void:
+	# Everything that is a child of the player (the arm included) is drawn smoothed by the
+	# engine automatically, so the arm only has to be placed relative to the raw position.
+	# interp_offset converts to "where it is on screen", for things that don't follow the
+	# player: the mouse, the rope.
+
+	# The arm hangs from the BODY's shoulder, wherever the body animation puts it.
+	# Both are in the same raw space: no smoothing added here, the engine adds it to both.
+	arm_pivot.global_position = body_shoulder_bone.global_position
+
+	_update_arm_aim(delta, interp_offset)
+
+	# The rope starts at the muzzle. The physics uses the raw offset from the player,
+	# the drawn rope uses the position as seen on screen.
+	rope_origin_offset = muzzle.global_position - global_position
+	var rope_origin := muzzle.global_position + interp_offset
+	if is_grappling:
+		rope.set_point_position(0, rope_origin)
+		rope.set_point_position(1, grapple_anchor)
+		harpoon.global_position = grapple_anchor
+		_update_rope_look(rope_origin, delta)
 
 func _update_rope_look(draw_pos: Vector2, delta: float) -> void:
 	var target := 0.0
@@ -262,7 +346,7 @@ func _physics_process(delta: float) -> void:
 	if landed and not can_dash:
 		dash_cooldown.stop()
 		can_dash = true
-		dash_bar.value = 1.0
+		dash_ratio_changed.emit(1.0)
 
 	_handle_collisions()
 	_update_camera(delta)
@@ -272,70 +356,104 @@ func _physics_process(delta: float) -> void:
 	curr_pos = global_position
 
 # ============================================================
-#  DASH BAR
-# ============================================================
-
-func _update_dash_bar_color() -> void:
-	var ratio := dash_bar.value
-	var fill_style := dash_bar.get_theme_stylebox("fill") as StyleBoxFlat
-	if fill_style:
-		fill_style.bg_color = Color.RED.lerp(Color.GREEN, ratio)
-
-# ============================================================
 #  FACING (Spine has no flip_h, so we flip the body's scale)
 # ============================================================
 
 func _face_left(left: bool) -> void:
+	if _is_facing_left() != left:
+		aim_angle_ready = false  # the arm turns with the body, so it must not swing across
 	spine.scale.x = -base_scale.x if left else base_scale.x
-	# The arm isn't a child of the body, so move its pivot to the other shoulder
-	arm_pivot.position.x = -arm_pivot_base_x if left else arm_pivot_base_x
 
 func _is_facing_left() -> bool:
 	return spine.scale.x < 0.0
 
-func _update_facing() -> void:
-	if is_grappling:
-		return
+# The ONE place that decides which way the character looks. The arm doesn't decide anything
+# on its own: it is mirrored together with the body and limited to the side the body faces.
+func _update_facing(interp_offset: Vector2) -> void:
 	var move_input := Input.get_axis("move_left", "move_right")
 	if move_input != 0.0:
+		# Movement input always wins
 		_face_left(move_input < 0.0)
+	elif dash_timer > 0.0 and dash_direction.x != 0.0:
+		# During a dash, face the dash direction
+		_face_left(dash_direction.x < 0.0)
+	elif is_grappling:
+		# Hooked, no input: face the hook tip. The reference is the SHOULDER (the point the arm
+		# is aimed from), not the player origin, so the body turns exactly when the hook tip
+		# passes straight above/below the arm.
+		var shoulder_raw_x := body_shoulder_bone.global_position.x
+		var dx := grapple_anchor.x - (shoulder_raw_x + interp_offset.x)
+
+		# The shoulder moves to the other side of the origin when the body is mirrored. If it
+		# sits in front of the origin, the dead zone has to cover that gap, or the body would
+		# turn back and forth while the hook is in between the two shoulder positions.
+		var shoulder_front := (shoulder_raw_x - global_position.x) * (-1.0 if _is_facing_left() else 1.0)
+		var dead_zone := FACING_DEADZONE if shoulder_front <= 0.0 else maxf(FACING_DEADZONE, shoulder_front)
+		if absf(dx) > dead_zone:
+			_face_left(dx < 0.0)
 	else:
-		# No input (on the ground or in the air): face the side the mouse is on
-		var to_mouse := get_global_mouse_position() - global_position
-		if absf(to_mouse.x) > 1.0:
-			_face_left(to_mouse.x < 0.0)
+		# Not hooked, no input: face the mouse
+		var dx := get_global_mouse_position().x - (global_position.x + interp_offset.x)
+		if absf(dx) > FACING_DEADZONE:
+			_face_left(dx < 0.0)
 
 # ============================================================
 #  ARM AIMING (the whole arm node rotates around its pivot)
 # ============================================================
 
-func _update_arm_aim(draw_pos: Vector2) -> void:
-	# Pivot position in the interpolated frame, so the arm doesn't jitter
-	var origin := draw_pos + (arm_pivot.global_position - global_position)
+func _update_arm_aim(delta: float, interp_offset: Vector2) -> void:
+	# Where the shoulder is on screen (the mouse position is in on-screen coordinates)
+	var origin := arm_pivot.global_position + interp_offset
 	var target := grapple_anchor if is_grappling else get_global_mouse_position()
 	var aim := target - origin
 	if aim.length() < 1.0:
 		return
 
-	var angle := aim.angle()
+	# The arm can only point to the side the body faces (up to straight up / straight down).
+	# If the target is behind the body, it stays at the limit closest to the target.
+	var facing_left := _is_facing_left()
+	var local_aim := Vector2(-aim.x if facing_left else aim.x, aim.y)  # x > 0 = in front of the body
+	var local_angle := -PI / 2.0 if aim.y <= 0.0 else PI / 2.0
+	if local_aim.x > 0.0:
+		local_angle = local_aim.angle()
+	var angle := wrapf(PI - local_angle, -PI, PI) if facing_left else local_angle
 
-	# While walking (not hooked), the arm can't point backwards
-	if not is_grappling:
-		var move_input := Input.get_axis("move_left", "move_right")
-		if move_input > 0.0:
-			angle = clampf(angle, -PI / 2.0, PI / 2.0)
-		elif move_input < 0.0:
-			var mirrored := wrapf(PI - angle, -PI, PI)
-			mirrored = clampf(mirrored, -PI / 2.0, PI / 2.0)
-			angle = PI - mirrored
+	# Smooth the aim angle
+	if aim_smoothing_speed > 0.0 and aim_angle_ready:
+		angle = lerp_angle(aim_angle_smoothed, angle, 1.0 - exp(-aim_smoothing_speed * delta))
+	aim_angle_smoothed = angle
+	aim_angle_ready = true
 
-	arm_pivot.global_rotation = angle + ARM_ROTATION_OFFSET
+	# The arm is mirrored exactly when the body is (the art is mirrored to keep it upright)
+	arm.scale.y = -arm_base_scale.y if facing_left else arm_base_scale.y
 
-	# Keep the arm upright when it points to the left. The art is mirrored, so its
-	# offset has to be mirrored too, or the shoulder would drift away from the pivot.
-	var pointing_left := cos(angle) < 0.0
-	arm.scale.y = -arm_base_scale.y if pointing_left else arm_base_scale.y
-	arm.position = Vector2(arm_base_position.x, -arm_base_position.y if pointing_left else arm_base_position.y)
+	# Pin the arm skeleton's own shoulder to the pivot. Its animations move the shoulder
+	# (jump, stop running...), but the shoulder has to stay on the body.
+	arm.position = -arm.transform.basis_xform(shoulder_bone.position)
+
+	var blend_step := 1.0 - exp(-hook_aim_blend_speed * delta)
+	hook_aim_blend = lerpf(hook_aim_blend, 1.0 if is_grappling else 0.0, blend_step)
+
+	var arm_vec := hand_bone.position - shoulder_bone.position
+	var rot := angle + ARM_ROTATION_OFFSET
+	if arm_vec.length_squared() > 0.0001:
+		# While hooked, cancel the angle the animation poses the arm at (the hook ones
+		# especially), so the arm points exactly at the hook. When not hooked the animations
+		# play as drawn, rotated around the shoulder.
+		var arm_in_pivot := arm.transform.basis_xform(arm_vec).angle()
+		rot -= hook_aim_blend * arm_in_pivot
+
+		# Turn the gun (rotated from _on_arm_before_world_transforms_change) until it is
+		# parallel to the arm. Both angles are in the arm's own space, where Godot's
+		# rotation is the opposite direction of Spine's, hence the minus sign.
+		if gun_spine_bone:
+			var wanted_extra := 0.0
+			if is_grappling:
+				var diff := wrapf(arm_vec.angle() - gun_bone.transform.x.angle(), -PI, PI)
+				wanted_extra = gun_extra_rotation - rad_to_deg(diff)
+			gun_extra_rotation = clampf(lerpf(gun_extra_rotation, wanted_extra, blend_step), -max_gun_extra_rotation, max_gun_extra_rotation)
+
+	arm_pivot.global_rotation = rot
 
 # ============================================================
 #  ANIMATION
@@ -459,11 +577,15 @@ func _update_walking_movement(delta: float) -> void:
 		if not can_dash:
 			dash_cooldown.stop()
 			can_dash = true
-			dash_bar.value = 1.0
+			dash_ratio_changed.emit(1.0)
 
 # ============================================================
 #  GRAPPLE / SWING SYSTEM
 # ============================================================
+
+# Where the rope leaves the gun, in world space (used by the rope physics)
+func _rope_origin() -> Vector2:
+	return global_position + rope_origin_offset
 
 func _update_grapple_anchor() -> void:
 	if grapple_target == null:
@@ -479,7 +601,7 @@ func _update_grapple_movement(delta: float) -> void:
 	if dash_timer > 0.0:
 		dash_timer -= delta
 
-		var dash_to_anchor := grapple_anchor - global_position
+		var dash_to_anchor := grapple_anchor - _rope_origin()
 		var dash_dist := dash_to_anchor.length()
 		var dash_stretch := dash_dist - rope_length
 		if dash_stretch > 0.0 and dash_dist > 0.001:
@@ -493,10 +615,15 @@ func _update_grapple_movement(delta: float) -> void:
 	velocity.y += gravity * swing_gravity_scale * delta
 
 	var adjust := Input.get_axis("reel_in", "reel_out")
-	var to_anchor := grapple_anchor - global_position
+	var to_anchor := grapple_anchor - _rope_origin()
 	var dist := to_anchor.length()
 	var rope_dir := to_anchor / dist if dist > 0.001 else Vector2.ZERO
 	var rigid := false
+
+	# Like a window that is already closed: once the muzzle is as close to the hook as the rope
+	# may get, reeling in does nothing (no pulling against the hook)
+	if adjust < 0.0 and dist <= rope_min_length:
+		adjust = 0.0
 
 	if adjust != 0.0:
 		if dist >= rope_length - 2.0:
@@ -508,7 +635,11 @@ func _update_grapple_movement(delta: float) -> void:
 
 	if rigid:
 		var radial := velocity.dot(rope_dir)
-		velocity += rope_dir * (-adjust * reel_speed - radial)
+		var reel := reel_speed
+		if adjust < 0.0:
+			# Slow the pull down so it stops exactly at the closest distance
+			reel = minf(reel_speed, maxf(dist - rope_min_length, 0.0) / delta)
+		velocity += rope_dir * (-adjust * reel - radial)
 	else:
 		var stretch := dist - rope_length
 		if stretch > 0.0:
@@ -529,9 +660,6 @@ func _update_grapple_movement(delta: float) -> void:
 	if velocity.length() > swing_max_speed:
 		velocity = velocity.normalized() * swing_max_speed
 
-	if dist < 10.0:
-		_release_grapple()
-
 # ============================================================
 #  DASH
 # ============================================================
@@ -541,8 +669,7 @@ func _try_dash() -> void:
 		can_dash = false
 		dash_cooldown_total = dash_cooldown_ground if is_on_floor() else dash_cooldown_air
 		dash_cooldown.start(dash_cooldown_total)
-		dash_bar.value = 0.0
-		_update_dash_bar_color()
+		dash_ratio_changed.emit(0.0)
 		var dir := Vector2(Input.get_axis("move_left", "move_right"), 0.0)
 		if dir == Vector2.ZERO:
 			dir = Vector2.LEFT if _is_facing_left() else Vector2.RIGHT
@@ -560,12 +687,21 @@ func _perform_dash() -> void:
 #  SHARED
 # ============================================================
 
+# Set from _unhandled_input, so clicks on UI buttons (pause, end screen...) never shoot the harpoon
+var grapple_requested := false
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("grapple"):
+		grapple_requested = true
+
+# The harpoon stays hooked only while the grapple button is held
 func _handle_grapple_input() -> void:
-	if Input.is_action_just_pressed("grapple"):
-		if is_grappling:
-			_release_grapple()
-		else:
+	if grapple_requested:
+		grapple_requested = false
+		if not is_grappling:
 			_try_grapple()
+	elif is_grappling and not Input.is_action_pressed("grapple"):
+		_release_grapple()
 
 func _try_grapple() -> void:
 	var aim_dir := (get_global_mouse_position() - global_position).normalized()
@@ -574,9 +710,6 @@ func _try_grapple() -> void:
 	ray.force_raycast_update()
 
 	if ray.is_colliding():
-		if absf(aim_dir.x) > 0.01:
-			_face_left(aim_dir.x < 0.0)
-
 		is_grappling = true
 		grapple_anchor = ray.get_collision_point()
 
@@ -584,7 +717,7 @@ func _try_grapple() -> void:
 		if grapple_target:
 			grapple_local_offset = grapple_target.to_local(grapple_anchor)
 
-		rope_length = global_position.distance_to(grapple_anchor)
+		rope_length = _rope_origin().distance_to(grapple_anchor)
 		rope_length = minf(rope_length, rope_max_length)
 		dash_timer = 0.0
 		rope_tension = 0.0
@@ -592,8 +725,9 @@ func _try_grapple() -> void:
 		rope.width = rope_width_loose
 		rope.show()
 		harpoon.global_position = grapple_anchor
-		harpoon.global_rotation = (grapple_anchor - global_position).angle()
+		harpoon.global_rotation = (grapple_anchor - _rope_origin()).angle()
 		harpoon.show()
+		_set_gun_arrow_visible(false)
 
 func _release_grapple() -> void:
 	is_grappling = false
@@ -601,6 +735,14 @@ func _release_grapple() -> void:
 	grapple_target = null
 	rope.hide()
 	harpoon.hide()
+	_set_gun_arrow_visible(true)
+
+# The harpoon in the gun is hidden while it is hooked onto something
+func _set_gun_arrow_visible(show_arrow: bool) -> void:
+	var skeleton := arm.get_skeleton()
+	if skeleton == null:
+		return
+	skeleton.set_attachment(GUN_ARROW_SLOT, GUN_ARROW_ATTACHMENT if show_arrow else "")
 
 func _handle_collisions() -> void:
 	for i in get_slide_collision_count():
@@ -625,8 +767,7 @@ func _update_camera(delta: float) -> void:
 func _on_dash_cooldown_timeout() -> void:
 	can_dash = true
 	if visible:
-		dash_bar.value = 1.0
-		_update_dash_bar_color()
+		dash_ratio_changed.emit(1.0)
 
 func step_on_trampoline(jump_force: float) -> void:
 	velocity.y = -jump_force
@@ -637,26 +778,9 @@ func step_on_trampoline(jump_force: float) -> void:
 	jump_buffer_timer = 0.0
 
 func collided_with_next_level_portal(_next_level_reference: String) -> void:
-	level_completed = true
 	velocity = Vector2.ZERO
 	set_physics_process(false)
 	spine.hide()
 	arm_pivot.hide()
 	harpoon.hide()
 	rope.hide()
-
-	@warning_ignore("integer_division")
-	var minutes = int(level_time) / 60
-	var seconds = int(level_time) % 60
-	var milliseconds = int(level_time * 1000) % 1000
-	final_level_time_label.text = "Time spent on this level: " + "%02d:%02d.%03d" % [minutes, seconds, milliseconds]
-	show_end_level_ui()
-
-func _on_restart_button_pressed() -> void:
-	get_tree().reload_current_scene()
-
-func _on_continue_button_pressed() -> void:
-	GlobalSignals.go_to_next_level_button_pressed.emit()
-
-func _on_map_selection_button_pressed() -> void:
-	get_tree().change_scene_to_file("uid://ks4llyj7r8e0")

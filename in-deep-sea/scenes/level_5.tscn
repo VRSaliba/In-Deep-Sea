@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://culstkn02qsko" path="res://resources/art stuff/world_tileset.png" id="2_w2wna"]
 [ext_resource type="PackedScene" uid="uid://da0iw28yeojgd" path="res://scenes/coral.tscn" id="3_e224s"]
 [ext_resource type="PackedScene" uid="uid://dr2njxtavrur4" path="res://scenes/next_level_collision.tscn" id="4_wcwf6"]
+[ext_resource type="PackedScene" uid="uid://c0jq10p5iulqu" path="res://scenes/world_boundary.tscn" id="6_cynta"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e224s"]
 texture = ExtResource("2_w2wna")
@@ -821,3 +822,6 @@ rotation = 5.497787
 [node name="NextLevelCollision" parent="." unique_id=707697642 instance=ExtResource("4_wcwf6")]
 position = Vector2(19154, 2431)
 next_level_reference = "uid://bp4dhjutnry7f"
+
+[node name="WorldBoundary" parent="." unique_id=1163350442 instance=ExtResource("6_cynta")]
+position = Vector2(6533, 5569)

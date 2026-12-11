@@ -66,10 +66,17 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Go back"
 
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button Level 1" to="." method="_on_button_level_1_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button Level 2" to="." method="_on_button_level_2_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button Level 3" to="." method="_on_button_level_3_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer2/Button Level 4" to="." method="_on_button_level_4_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer2/Button Level 5" to="." method="_on_button_level_5_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer2/Button Level 6" to="." method="_on_button_level_6_pressed"]
+[node name="Stars Label" type="Label" parent="." unique_id=1902441529]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -216.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 48.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 24
+text = "Stars: 0"
+horizontal_alignment = 2
+
 [connection signal="pressed" from="Return Button" to="." method="_on_return_button_pressed"]
