@@ -19,6 +19,7 @@ atlas_res = ExtResource("2_tuyoq")
 skeleton_file_res = ExtResource("3_fjrip")
 
 [node name="Player" type="CharacterBody2D" unique_id=1396639506]
+z_index = 1
 script = ExtResource("1_g2els")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1084155391]

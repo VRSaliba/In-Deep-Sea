@@ -43,7 +43,10 @@ func _refresh() -> void:
 			button.text = "Level %d\n%d/3 stars" % [i + 1, Progress.get_stars(i)]
 		else:
 			button.disabled = true
-			button.text = "Level %d\nLocked (%d stars)" % [i + 1, Progress.get_stars_required(i)]
+			if not Progress.has_enough_stars(i):
+				button.text = "Level %d\nLocked (%d stars)" % [i + 1, Progress.get_stars_required(i)]
+			else:
+				button.text = "Level %d\nLocked (finish level %d)" % [i + 1, i]
 
 
 func _on_level_pressed(index: int) -> void:

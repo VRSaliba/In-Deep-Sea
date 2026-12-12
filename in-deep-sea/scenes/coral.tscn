@@ -118,7 +118,7 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ycko3"]
 radius = 47.499996
-height = 319.99997
+height = 260.5263
 
 [node name="Ourico do mar" type="Area2D" unique_id=1022729656]
 scale = Vector2(0.38, 0.38)
@@ -129,7 +129,7 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_x07em")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=391376308]
-position = Vector2(0, 24.999998)
+position = Vector2(0, 55.26316)
 shape = SubResource("CapsuleShape2D_ycko3")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -6,6 +6,7 @@
 size = Vector2(32, 4.5)
 
 [node name="Full Jumping Geiser" type="StaticBody2D" unique_id=641473488]
+z_index = -1
 
 [node name="Geiser" parent="." unique_id=1558977942 instance=ExtResource("1_bidm0")]
 

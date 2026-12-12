@@ -180,6 +180,13 @@ var rope_length := 0.0
 
 var was_on_floor := false
 
+# --- VFX (see vfx.gd) ---
+const FEET_OFFSET := Vector2(0, 85)          # from the player's origin to the soles of the feet
+const LAND_VFX_MIN_SPEED := 200.0            # slower falls make no landing effect
+const LAND_VFX_MAX_SPEED := 1000.0           # at this speed the landing effect is at full strength
+var grapple_normal := Vector2.UP             # direction of the surface the hook is stuck in
+var dash_trail: CPUParticles2D
+
 var can_cut_jump := false
 
 var prev_pos := Vector2.ZERO
@@ -221,6 +228,11 @@ func _ready() -> void:
 	_setup_gun_rotation()
 	if gun_spine_bone:
 		arm.before_world_transforms_change.connect(_on_arm_before_world_transforms_change)
+	# Trail that follows the player during a dash; it is the first child so it is drawn behind the body
+	dash_trail = Vfx.create_dash_trail()
+	add_child(dash_trail)
+	move_child(dash_trail, 0)
+
 	# Update order every frame: body skeleton (0) -> arm skeleton (1) -> bone nodes (1-2) -> the player (10).
 	# The player goes last, so the arm and the rope are placed from this frame's bone positions.
 	process_priority = 10
@@ -339,14 +351,23 @@ func _physics_process(delta: float) -> void:
 	else:
 		_update_walking_movement(delta)
 
+	var fall_speed := velocity.y
 	move_and_slide()
 
 	var landed := is_on_floor() and not was_on_floor
 	was_on_floor = is_on_floor()
+	if landed and fall_speed > LAND_VFX_MIN_SPEED:
+		var strength := clampf(inverse_lerp(LAND_VFX_MIN_SPEED, LAND_VFX_MAX_SPEED, fall_speed), 0.0, 1.0)
+		Vfx.land(self, global_position + FEET_OFFSET, strength)
 	if landed and not can_dash:
 		dash_cooldown.stop()
 		can_dash = true
 		dash_ratio_changed.emit(1.0)
+
+	# Dash trail: on while the dash lasts, streaming out behind the player
+	dash_trail.emitting = dash_timer > 0.0
+	if dash_timer > 0.0:
+		dash_trail.direction = Vector2(-signf(dash_direction.x), 0.0)
 
 	_handle_collisions()
 	_update_camera(delta)
@@ -377,23 +398,10 @@ func _update_facing(interp_offset: Vector2) -> void:
 	elif dash_timer > 0.0 and dash_direction.x != 0.0:
 		# During a dash, face the dash direction
 		_face_left(dash_direction.x < 0.0)
-	elif is_grappling:
-		# Hooked, no input: face the hook tip. The reference is the SHOULDER (the point the arm
-		# is aimed from), not the player origin, so the body turns exactly when the hook tip
-		# passes straight above/below the arm.
-		var shoulder_raw_x := body_shoulder_bone.global_position.x
-		var dx := grapple_anchor.x - (shoulder_raw_x + interp_offset.x)
-
-		# The shoulder moves to the other side of the origin when the body is mirrored. If it
-		# sits in front of the origin, the dead zone has to cover that gap, or the body would
-		# turn back and forth while the hook is in between the two shoulder positions.
-		var shoulder_front := (shoulder_raw_x - global_position.x) * (-1.0 if _is_facing_left() else 1.0)
-		var dead_zone := FACING_DEADZONE if shoulder_front <= 0.0 else maxf(FACING_DEADZONE, shoulder_front)
-		if absf(dx) > dead_zone:
-			_face_left(dx < 0.0)
 	else:
-		# Not hooked, no input: face the mouse
-		var dx := get_global_mouse_position().x - (global_position.x + interp_offset.x)
+		# Otherwise face the hook (while hooked) or the mouse
+		var target_x := grapple_anchor.x if is_grappling else get_global_mouse_position().x
+		var dx := target_x - (global_position.x + interp_offset.x)
 		if absf(dx) > FACING_DEADZONE:
 			_face_left(dx < 0.0)
 
@@ -573,6 +581,7 @@ func _update_walking_movement(delta: float) -> void:
 		jump_anim_active = true
 		coyote_timer = 0.0
 		jump_buffer_timer = 0.0
+		Vfx.jump(self, global_position + FEET_OFFSET)
 
 		if not can_dash:
 			dash_cooldown.stop()
@@ -620,11 +629,6 @@ func _update_grapple_movement(delta: float) -> void:
 	var rope_dir := to_anchor / dist if dist > 0.001 else Vector2.ZERO
 	var rigid := false
 
-	# Like a window that is already closed: once the muzzle is as close to the hook as the rope
-	# may get, reeling in does nothing (no pulling against the hook)
-	if adjust < 0.0 and dist <= rope_min_length:
-		adjust = 0.0
-
 	if adjust != 0.0:
 		if dist >= rope_length - 2.0:
 			var new_len := clampf(dist + adjust * reel_speed * delta, rope_min_length, rope_max_length)
@@ -635,11 +639,7 @@ func _update_grapple_movement(delta: float) -> void:
 
 	if rigid:
 		var radial := velocity.dot(rope_dir)
-		var reel := reel_speed
-		if adjust < 0.0:
-			# Slow the pull down so it stops exactly at the closest distance
-			reel = minf(reel_speed, maxf(dist - rope_min_length, 0.0) / delta)
-		velocity += rope_dir * (-adjust * reel - radial)
+		velocity += rope_dir * (-adjust * reel_speed - radial)
 	else:
 		var stretch := dist - rope_length
 		if stretch > 0.0:
@@ -660,6 +660,9 @@ func _update_grapple_movement(delta: float) -> void:
 	if velocity.length() > swing_max_speed:
 		velocity = velocity.normalized() * swing_max_speed
 
+	if dist < 10.0:
+		_release_grapple()
+
 # ============================================================
 #  DASH
 # ============================================================
@@ -676,6 +679,7 @@ func _try_dash() -> void:
 		dash_direction = dir
 		dash_timer = dash_duration
 		_perform_dash()
+		Vfx.dash_burst(self, global_position, dash_direction)
 
 func _perform_dash() -> void:
 	var current_speed := absf(velocity.x)
@@ -712,6 +716,7 @@ func _try_grapple() -> void:
 	if ray.is_colliding():
 		is_grappling = true
 		grapple_anchor = ray.get_collision_point()
+		grapple_normal = ray.get_collision_normal()
 
 		grapple_target = ray.get_collider() as Node2D
 		if grapple_target:
@@ -728,8 +733,11 @@ func _try_grapple() -> void:
 		harpoon.global_rotation = (grapple_anchor - _rope_origin()).angle()
 		harpoon.show()
 		_set_gun_arrow_visible(false)
+		Vfx.hook_attach(self, grapple_anchor, grapple_normal)
 
 func _release_grapple() -> void:
+	if is_grappling:
+		Vfx.hook_detach(self, grapple_anchor, grapple_normal)
 	is_grappling = false
 	rope_length = 0.0
 	grapple_target = null

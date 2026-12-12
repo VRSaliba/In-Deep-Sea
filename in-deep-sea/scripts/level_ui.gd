@@ -12,10 +12,10 @@ const MAP_SELECTION_SCENE := "uid://ks4llyj7r8e0"
 @onready var stars_label: Label = $Root/EndScreen/StarsLabel
 @onready var restart_button: Button = $Root/EndScreen/Buttons/RestartButton
 @onready var map_selection_button: Button = $Root/EndScreen/Buttons/MapSelectionButton
-@onready var continue_button: Button = $Root/EndScreen/Buttons/ContinueButton
 @onready var pause_button: Button = $Root/PauseButton
 @onready var pause_menu: Control = $Root/PauseMenu
 @onready var resume_button: Button = $Root/PauseMenu/Menu/ResumeButton
+@onready var pause_restart_button: Button = $Root/PauseMenu/Menu/PauseRestartButton
 @onready var pause_map_button: Button = $Root/PauseMenu/Menu/MapButton
 
 # False once the level is finished (the end screen has its own buttons)
@@ -32,10 +32,10 @@ func _ready() -> void:
 
 	restart_button.pressed.connect(_on_restart_pressed)
 	map_selection_button.pressed.connect(_on_map_selection_pressed)
-	continue_button.pressed.connect(_on_continue_pressed)
 
 	pause_button.pressed.connect(func(): set_paused(true))
 	resume_button.pressed.connect(func(): set_paused(false))
+	pause_restart_button.pressed.connect(_on_restart_pressed)
 	pause_map_button.pressed.connect(_on_map_selection_pressed)
 
 
@@ -89,13 +89,10 @@ func show_end_screen(seconds: float, result: Dictionary) -> void:
 
 
 func _on_restart_pressed() -> void:
+	get_tree().paused = false
 	get_tree().reload_current_scene()
 
 
 func _on_map_selection_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file(MAP_SELECTION_SCENE)
-
-
-func _on_continue_pressed() -> void:
-	GlobalSignals.go_to_next_level_button_pressed.emit()

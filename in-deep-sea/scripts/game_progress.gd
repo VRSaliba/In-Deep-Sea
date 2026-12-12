@@ -17,8 +17,8 @@ const LEVELS: Array[Dictionary] = [
 	{"id": "level_2", "scene": "uid://1w83hqlrkygx",  "times": [30.0, 45.0, 60.0]},
 	{"id": "level_3", "scene": "uid://bfibno4vuqco2",  "times": [30.0, 45.0, 60.0]},
 	{"id": "level_4", "scene": "uid://g7err3hw88kq", "times": [30.0, 45.0, 60.0]},
-	{"id": "level_5", "scene": "uid://ku4kt6dr4tfq",  "times": [30.0, 45.0, 60.0]},
-	{"id": "level_6", "scene": "uid://bp4dhjutnry7f", "times": [30.0, 45.0, 60.0]},
+	{"id": "level_5", "scene": "uid://bp4dhjutnry7f",  "times": [30.0, 45.0, 60.0]},
+	{"id": "level_6", "scene": "uid://ku4kt6dr4tfq", "times": [30.0, 45.0, 60.0]},
 ]
 
 var stars: Dictionary = {}       # level id -> best stars (0..3)
@@ -56,8 +56,25 @@ func get_stars_required(index: int) -> int:
 	return STARS_STEP * (index / LEVELS_PER_SET)
 
 
-func is_level_unlocked(index: int) -> bool:
+## True once the level has been finished at least once (even with 0 stars).
+func is_level_completed(index: int) -> bool:
+	return best_times.has(LEVELS[index]["id"])
+
+
+## The star requirement is met (levels 1-2 need 0, 3-4 need 4, ...).
+func has_enough_stars(index: int) -> bool:
 	return get_total_stars() >= get_stars_required(index)
+
+
+## The 2nd level of each set (2, 4, 6...) also needs the 1st one of its set finished.
+func is_previous_level_done(index: int) -> bool:
+	if index % LEVELS_PER_SET == 0:
+		return true
+	return is_level_completed(index - 1)
+
+
+func is_level_unlocked(index: int) -> bool:
+	return has_enough_stars(index) and is_previous_level_done(index)
 
 
 ## Finds which entry of LEVELS uses this scene file (e.g. a BaseLevel's scene_file_path).
