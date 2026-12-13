@@ -8,9 +8,10 @@ extends AnimatableBody2D
 @export var loop := false                  # false = ping-pong, true = jump back to first point
 
 # The sprite has 6 frames: 0, 1, 2 look to the left and 3, 4, 5 look to the right.
-# One of the 3 looks is picked at random when the platform is created and never changes,
-# the platform only switches between its "left" and "right" version when it turns around.
-const LOOKS_PER_SIDE := 3
+# One frame is picked at random when the platform is created and it never changes (like the coral).
+# To look toward where it is going, the sprite is flipped horizontally when its frame looks the
+# other way.
+const FIRST_RIGHT_FRAME := 3
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -19,15 +20,17 @@ var index := 0
 var step := 1
 var pause_left := 0.0
 
-var look := 0                  # which of the 3 looks this platform has (0..2)
-var facing_right := true
+var frame_looks_right := false # which way the picked frame looks by itself
+var facing_right := true       # which way the platform is going
 
 func _ready() -> void:
 	# Same idea as the coral: pick a frame once and keep it
 	animated_sprite.animation = "default"
 	animated_sprite.stop()
-	look = randi_range(0, LOOKS_PER_SIDE - 1)
-	_update_frame()
+	var frame_count := animated_sprite.sprite_frames.get_frame_count("default")
+	animated_sprite.frame = randi_range(0, frame_count - 1)
+	frame_looks_right = animated_sprite.frame >= FIRST_RIGHT_FRAME
+	_update_flip()
 
 	if points.size() < 2:
 		push_warning("Moving platform needs at least 2 markers.")
@@ -56,10 +59,10 @@ func _advance() -> void:
 	var dx := positions[index].x - global_position.x
 	if absf(dx) > 0.01:
 		facing_right = dx > 0.0
-		_update_frame()
+		_update_flip()
 
-func _update_frame() -> void:
-	animated_sprite.frame = look + (LOOKS_PER_SIDE if facing_right else 0)
+func _update_flip() -> void:
+	animated_sprite.flip_h = facing_right != frame_looks_right
 
 func _physics_process(delta: float) -> void:
 	if pause_left > 0.0:

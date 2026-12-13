@@ -54,5 +54,8 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Exit"
 
+[node name="IdleTimer" type="Timer" parent="." unique_id=1991843708]
+wait_time = 60.0
+
 [connection signal="pressed" from="VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/Start Button" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/Exit Button" to="." method="_on_exit_button_pressed"]
