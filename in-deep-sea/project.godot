@@ -19,9 +19,11 @@ config/icon="uid://b6q8s4d83y60n"
 
 GlobalSignals="*uid://doni7htx24kqq"
 Progress="*uid://cltimtnh24xlc"
+PerfWatch="*uid://5j1es40ie4ep"
 
 [display]
 
+window/size/mode=4
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

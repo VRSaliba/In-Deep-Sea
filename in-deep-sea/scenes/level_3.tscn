@@ -6,13 +6,12 @@
 [ext_resource type="PackedScene" uid="uid://dldvgetyrngc3" path="res://scenes/player.tscn" id="3_uwxec"]
 [ext_resource type="PackedScene" uid="uid://c0jq10p5iulqu" path="res://scenes/world_boundary.tscn" id="4_1pn4d"]
 [ext_resource type="PackedScene" uid="uid://dr2njxtavrur4" path="res://scenes/next_level_collision.tscn" id="5_ah8om"]
-[ext_resource type="PackedScene" uid="uid://cctbhkgekasqp" path="res://scenes/full_jumping_geiser.tscn" id="7_wae8j"]
 
 [node name="Level 3" type="Node2D" unique_id=21551871]
 script = ExtResource("1_hhfj6")
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=853955837]
-tile_map_data = PackedByteArray("AAD//wYAAAABAAAAAAAAAAYAAAACAAAAAAABAAYAAAACAAAAAAACAAYAAAACAAAAAAADAAYAAAACAAAAAAAEAAYAAAACAAAAAAAFAAYAAAACAAAAAAAGAAYAAAADAAAAAAAGAAcAAAADAAIAAAAFAAcAAAACAAIAAAAFAAgAAAADAAIAAAAEAAgAAAACAAIAAAADAAgAAAACAAIAAAACAAgAAAACAAIAAAABAAgAAAACAAIAAAAAAAgAAAACAAIAAAD//wgAAAABAAIAAAD//wcAAAABAAEAAAAAAAcAAAACAAEAAAABAAcAAAACAAEAAAACAAcAAAACAAEAAAADAAcAAAACAAEAAAAEAAcAAAACAAEAAAALAAIAAAABAAAAAAAMAAIAAAACAAAAAAANAAIAAAACAAAAAAAOAAIAAAACAAAAAAAPAAIAAAADAAAAAAANAAMAAAAAAAEAAAANAAQAAAAAAAEAAAASAAcAAAACAAMAAAATAAcAAAADAAMAAAAUAAcAAAAEAAMAAAAVAAcAAAADAAMAAAAWAAcAAAAEAAMAAAAXAAcAAAADAAMAAAAYAAcAAAAEAAMAAAAZAAcAAAACAAUAAAASAAgAAAABAAIAAAATAAgAAAACAAIAAAAUAAgAAAACAAIAAAAVAAgAAAACAAIAAAAWAAgAAAACAAIAAAAXAAgAAAACAAIAAAAYAAgAAAACAAIAAAAZAAgAAAACAAIAAAAZAAYAAAACAAMAAAAaAAYAAAADAAMAAAAbAAYAAAAEAAMAAAAcAAYAAAADAAMAAAAdAAYAAAAEAAMAAAAeAAYAAAAFAAMAAAAeAAcAAAAFAAQAAAAfAAcAAAAGAAQAAAAeAAgAAAACAAIAAAAfAAgAAAAGAAUAAAAaAAcAAAAEAAUAAAAbAAcAAAAEAAUAAAAcAAcAAAAEAAUAAAAdAAcAAAAEAAUAAAAaAAgAAAACAAIAAAAbAAgAAAACAAIAAAAcAAgAAAACAAIAAAAdAAgAAAACAAIAAAAjAAIAAAABAAAAAAAkAAIAAAACAAAAAAAlAAIAAAACAAAAAAAmAAIAAAADAAAAAAApAP//AAABAAAAAAAqAP//AAACAAAAAAArAP//AAACAAAAAAAsAP//AAACAAAAAAAxAP//AAABAAAAAAAyAP//AAACAAAAAAAzAP//AAACAAAAAAA0AP//AAACAAAAAAA7AP//AAABAAAAAAA8AP//AAACAAAAAAA9AP//AAACAAAAAAA+AP//AAACAAAAAAAtAP//AAADAAAAAAA3AP//AAADAAAAAABAAP//AAADAAAAAAA/AP//AAACAAAAAAA2AP//AAACAAAAAAA1AP//AAACAAAAAABEAAIAAAABAAAAAABFAAIAAAACAAAAAABGAAIAAAACAAAAAABHAAIAAAACAAAAAABIAAIAAAACAAAAAABJAAIAAAACAAAAAABKAAIAAAACAAAAAABLAAIAAAACAAAAAABMAAIAAAADAAAAAAA=")
+tile_map_data = PackedByteArray("AAD//wYAAAABAAAAAAAAAAYAAAACAAAAAAABAAYAAAACAAAAAAACAAYAAAACAAAAAAADAAYAAAACAAAAAAAEAAYAAAACAAAAAAAFAAYAAAACAAAAAAAGAAYAAAADAAAAAAAGAAcAAAADAAIAAAAFAAcAAAACAAIAAAAFAAgAAAADAAIAAAAEAAgAAAACAAIAAAADAAgAAAACAAIAAAACAAgAAAACAAIAAAABAAgAAAACAAIAAAAAAAgAAAACAAIAAAD//wgAAAABAAIAAAD//wcAAAABAAEAAAAAAAcAAAACAAEAAAABAAcAAAACAAEAAAACAAcAAAACAAEAAAADAAcAAAACAAEAAAAEAAcAAAACAAEAAAALAAIAAAABAAAAAAAMAAIAAAACAAAAAAANAAIAAAACAAAAAAAOAAIAAAACAAAAAAAPAAIAAAADAAAAAAANAAMAAAAAAAEAAAANAAQAAAAAAAEAAAASAAcAAAACAAMAAAATAAcAAAADAAMAAAAUAAcAAAAEAAMAAAAVAAcAAAADAAMAAAAWAAcAAAAEAAMAAAAXAAcAAAADAAMAAAAYAAcAAAAEAAMAAAASAAgAAAABAAIAAAATAAgAAAACAAIAAAAUAAgAAAACAAIAAAAVAAgAAAACAAIAAAAWAAgAAAACAAIAAAAXAAgAAAACAAIAAAAYAAgAAAACAAIAAAAZAAgAAAACAAIAAAAaAAcAAAAEAAMAAAAaAAgAAAACAAIAAAAbAAgAAAACAAIAAAAcAAgAAAACAAIAAAAdAAgAAAACAAIAAAA2AP//AAABAAAAAAA3AP//AAACAAAAAAA+AP//AAABAAAAAAA/AP//AAACAAAAAABAAP//AAACAAAAAAAwAAIAAAABAAAAAAAxAAIAAAACAAAAAAAyAAIAAAACAAAAAAAzAAIAAAADAAAAAAA4AP//AAACAAAAAAA5AP//AAACAAAAAAA6AP//AAADAAAAAABBAP//AAACAAAAAABCAP//AAACAAAAAABDAP//AAACAAAAAABEAP//AAADAAAAAABIAP//AAABAAAAAABJAP//AAACAAAAAABKAP//AAACAAAAAABLAP//AAACAAAAAABMAP//AAACAAAAAABNAP//AAADAAAAAABRAAIAAAABAAAAAABSAAIAAAACAAAAAABTAAIAAAACAAAAAABUAAIAAAACAAAAAABVAAIAAAACAAAAAABWAAIAAAACAAAAAABXAAIAAAACAAAAAABYAAIAAAACAAAAAABZAAIAAAADAAAAAAAdAAcAAAACAAEAAAAcAAYAAAACAAMAAAAdAAYAAAADAAMAAAAeAAYAAAAEAAMAAAAgAAEAAAABAAEAAAAgAAIAAAABAAEAAAAhAAEAAAAFAAQAAAAhAAIAAAACAAIAAAAiAAEAAAACAAAAAAAiAAIAAAACAAIAAAAjAAEAAAACAAAAAAAjAAIAAAACAAIAAAAkAAEAAAACAAAAAAAkAAIAAAACAAIAAAAlAAEAAAACAAAAAAAlAAIAAAACAAIAAAAmAAEAAAACAAAAAAAmAAIAAAACAAIAAAAnAAEAAAACAAAAAAAnAAIAAAACAAIAAAAfAAYAAAADAAMAAAAgAAMAAAABAAEAAAAgAAQAAAABAAEAAAAgAAUAAAABAAEAAAAgAAYAAAACAAEAAAAhAAMAAAADAAEAAAAhAAQAAAADAAEAAAAhAAUAAAADAAEAAAAhAAYAAAADAAEAAAAoAAEAAAACAAAAAAAoAAIAAAACAAIAAAApAAEAAAACAAAAAAApAAIAAAACAAIAAAAqAAEAAAADAAAAAAAqAAIAAAAGAAUAAAAhAAcAAAADAAEAAAAhAAgAAAAGAAUAAAAeAAcAAAACAAEAAAAeAAgAAAACAAIAAAAfAAcAAAACAAEAAAAfAAgAAAACAAIAAAAgAAcAAAACAAEAAAAgAAgAAAACAAIAAAAbAAcAAAACAAUAAAAZAAcAAAADAAMAAAAcAAcAAAACAAEAAAAaAAAAAAABAAAAAAAbAAAAAAACAAAAAAAcAAAAAAACAAAAAAAdAAAAAAACAAAAAAAeAAAAAAACAAAAAAAfAAAAAAACAAAAAAAgAAAAAAACAAAAAAAhAAAAAAADAAAAAAA=")
 tile_set = ExtResource("2_hhfj6")
 navigation_enabled = false
 
@@ -35,168 +34,126 @@ S to lengthen the rope"
 
 [node name="Label2" type="Label" parent="." unique_id=1167721043]
 z_index = -1
-offset_left = 2378.0
-offset_top = 668.0
-offset_right = 3039.0
-offset_bottom = 857.0
+offset_left = 3569.0
+offset_top = 202.0
+offset_right = 4070.0
+offset_bottom = 391.0
 mouse_filter = 1
 theme_override_font_sizes/font_size = 32
-text = "If needed, you can dash when hooking too!"
-
-[node name="Label3" type="Label" parent="." unique_id=1650847272]
-visible = false
-z_index = -1
-offset_left = 9552.0
-offset_top = 1162.0
-offset_right = 10213.0
-offset_bottom = 1351.0
-mouse_filter = 1
-theme_override_font_sizes/font_size = 32
-text = "You do know that you restart the level
-if you touch the pink tile, right?"
+text = "You can dash when hooking too!
+Now try getting up here!"
 
 [node name="WorldBoundary" parent="." unique_id=1163350442 instance=ExtResource("4_1pn4d")]
 position = Vector2(691, 1336)
 
 [node name="NextLevelCollision" parent="." unique_id=707697642 instance=ExtResource("5_ah8om")]
-position = Vector2(10085, 207)
+position = Vector2(11788, 207)
 next_level_reference = "uid://ku4kt6dr4tfq"
 
-[node name="Full Jumping Geiser" parent="." unique_id=641473488 instance=ExtResource("7_wae8j")]
-position = Vector2(4022, 808)
-
-[node name="Ourico do mar2" parent="." unique_id=1518998343 instance=ExtResource("2_h23n6")]
-position = Vector2(4690, 434)
-rotation = 3.1415927
-
-[node name="Ourico do mar3" parent="." unique_id=1815130288 instance=ExtResource("2_h23n6")]
-position = Vector2(4756, 434)
-rotation = 3.1415927
-
-[node name="Ourico do mar4" parent="." unique_id=789745437 instance=ExtResource("2_h23n6")]
-position = Vector2(4821, 436)
-rotation = 3.1415927
-
-[node name="Ourico do mar5" parent="." unique_id=300813651 instance=ExtResource("2_h23n6")]
-position = Vector2(4887, 434.99997)
-rotation = 3.1415927
-
-[node name="Ourico do mar6" parent="." unique_id=674340870 instance=ExtResource("2_h23n6")]
-position = Vector2(4952, 436.99997)
-rotation = 3.1415927
-
-[node name="Ourico do mar7" parent="." unique_id=458526539 instance=ExtResource("2_h23n6")]
-position = Vector2(5014, 435.99997)
-rotation = 3.1415927
-
-[node name="Ourico do mar8" parent="." unique_id=1057104972 instance=ExtResource("2_h23n6")]
-position = Vector2(5072, 435.99997)
-rotation = 3.1415927
-
 [node name="Ourico do mar10" parent="." unique_id=1135046932 instance=ExtResource("2_h23n6")]
-position = Vector2(5460, -173)
+position = Vector2(7176, -117)
 
 [node name="Ourico do mar11" parent="." unique_id=1048269107 instance=ExtResource("2_h23n6")]
-position = Vector2(5525, -175)
+position = Vector2(7241, -119)
 
 [node name="Ourico do mar12" parent="." unique_id=1332597605 instance=ExtResource("2_h23n6")]
-position = Vector2(5591, -175)
+position = Vector2(7307, -119)
 
 [node name="Ourico do mar13" parent="." unique_id=1991329700 instance=ExtResource("2_h23n6")]
-position = Vector2(5654, -173)
+position = Vector2(7370, -117)
 
 [node name="Ourico do mar14" parent="." unique_id=1072272307 instance=ExtResource("2_h23n6")]
-position = Vector2(5717, -174)
+position = Vector2(7433, -118)
 
 [node name="Ourico do mar15" parent="." unique_id=1521905910 instance=ExtResource("2_h23n6")]
-position = Vector2(5780, -172)
+position = Vector2(7496, -116)
 
 [node name="Ourico do mar16" parent="." unique_id=230137276 instance=ExtResource("2_h23n6")]
-position = Vector2(5839, -173)
+position = Vector2(7555, -117)
 
 [node name="Ourico do mar17" parent="." unique_id=1551443593 instance=ExtResource("2_h23n6")]
-position = Vector2(5901, -173)
+position = Vector2(7617, -117)
 
 [node name="Ourico do mar18" parent="." unique_id=1617788668 instance=ExtResource("2_h23n6")]
-position = Vector2(5964, -173)
+position = Vector2(7680, -117)
 
 [node name="Ourico do mar19" parent="." unique_id=1402300315 instance=ExtResource("2_h23n6")]
-position = Vector2(6022, -173)
+position = Vector2(7738, -117)
 
 [node name="Ourico do mar20" parent="." unique_id=1899859773 instance=ExtResource("2_h23n6")]
-position = Vector2(6514, -162)
+position = Vector2(8230, -106)
 
 [node name="Ourico do mar21" parent="." unique_id=1264172238 instance=ExtResource("2_h23n6")]
-position = Vector2(6579, -164)
+position = Vector2(8295, -108)
 
 [node name="Ourico do mar22" parent="." unique_id=437142245 instance=ExtResource("2_h23n6")]
-position = Vector2(6645, -164)
+position = Vector2(8361, -108)
 
 [node name="Ourico do mar23" parent="." unique_id=1540049933 instance=ExtResource("2_h23n6")]
-position = Vector2(6708, -162)
+position = Vector2(8424, -106)
 
 [node name="Ourico do mar24" parent="." unique_id=1999671465 instance=ExtResource("2_h23n6")]
-position = Vector2(6771, -163)
+position = Vector2(8487, -107)
 
 [node name="Ourico do mar25" parent="." unique_id=1522989568 instance=ExtResource("2_h23n6")]
-position = Vector2(6834, -161)
+position = Vector2(8550, -105)
 
 [node name="Ourico do mar26" parent="." unique_id=329395337 instance=ExtResource("2_h23n6")]
-position = Vector2(6893, -162)
+position = Vector2(8609, -106)
 
 [node name="Ourico do mar27" parent="." unique_id=243808415 instance=ExtResource("2_h23n6")]
-position = Vector2(6955, -162)
+position = Vector2(8671, -106)
 
 [node name="Ourico do mar28" parent="." unique_id=1697962125 instance=ExtResource("2_h23n6")]
-position = Vector2(7018, -162)
+position = Vector2(8734, -106)
 
 [node name="Ourico do mar29" parent="." unique_id=305200427 instance=ExtResource("2_h23n6")]
-position = Vector2(7076, -162)
+position = Vector2(8792, -106)
 
 [node name="Ourico do mar30" parent="." unique_id=1219365036 instance=ExtResource("2_h23n6")]
-position = Vector2(7147, -167)
+position = Vector2(8863, -111)
 
 [node name="Ourico do mar31" parent="." unique_id=320478347 instance=ExtResource("2_h23n6")]
-position = Vector2(7212, -169)
+position = Vector2(8928, -113)
 
 [node name="Ourico do mar32" parent="." unique_id=2039494039 instance=ExtResource("2_h23n6")]
-position = Vector2(7278, -169)
+position = Vector2(8994, -113)
 
 [node name="Ourico do mar33" parent="." unique_id=1786933588 instance=ExtResource("2_h23n6")]
-position = Vector2(7341, -167)
+position = Vector2(9057, -111)
 
 [node name="Ourico do mar34" parent="." unique_id=1972162076 instance=ExtResource("2_h23n6")]
-position = Vector2(7838, -162)
+position = Vector2(9554, -106)
 
 [node name="Ourico do mar35" parent="." unique_id=1540907491 instance=ExtResource("2_h23n6")]
-position = Vector2(7903, -164)
+position = Vector2(9619, -108)
 
 [node name="Ourico do mar36" parent="." unique_id=1696018349 instance=ExtResource("2_h23n6")]
-position = Vector2(7969, -164)
+position = Vector2(9685, -108)
 
 [node name="Ourico do mar37" parent="." unique_id=95633801 instance=ExtResource("2_h23n6")]
-position = Vector2(8032, -162)
+position = Vector2(9748, -106)
 
 [node name="Ourico do mar38" parent="." unique_id=136749773 instance=ExtResource("2_h23n6")]
-position = Vector2(8095, -163)
+position = Vector2(9811, -107)
 
 [node name="Ourico do mar39" parent="." unique_id=1736166154 instance=ExtResource("2_h23n6")]
-position = Vector2(8158, -161)
+position = Vector2(9874, -105)
 
 [node name="Ourico do mar40" parent="." unique_id=2101920965 instance=ExtResource("2_h23n6")]
-position = Vector2(8217, -162)
+position = Vector2(9933, -106)
 
 [node name="Ourico do mar41" parent="." unique_id=1664467104 instance=ExtResource("2_h23n6")]
-position = Vector2(8279, -162)
+position = Vector2(9995, -106)
 
 [node name="Ourico do mar42" parent="." unique_id=506328082 instance=ExtResource("2_h23n6")]
-position = Vector2(8342, -162)
+position = Vector2(10058, -106)
 
 [node name="Ourico do mar43" parent="." unique_id=536783264 instance=ExtResource("2_h23n6")]
-position = Vector2(8400, -162)
+position = Vector2(10116, -106)
 
 [node name="Ourico do mar44" parent="." unique_id=1329247800 instance=ExtResource("2_h23n6")]
-position = Vector2(8471, -167)
+position = Vector2(10187, -111)
 
 [node name="Ourico do mar45" parent="." unique_id=438273767 instance=ExtResource("2_h23n6")]
-position = Vector2(8536, -169)
+position = Vector2(10252, -113)

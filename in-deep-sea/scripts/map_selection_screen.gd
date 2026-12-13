@@ -30,7 +30,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _refresh() -> void:
-	stars_label.text = "Stars: %d" % Progress.get_total_stars()
+	stars_label.text = "%d ⭐" % Progress.get_total_stars()
 
 	for i in buttons.size():
 		var button := buttons[i]
@@ -40,11 +40,11 @@ func _refresh() -> void:
 
 		if Progress.is_level_unlocked(i):
 			button.disabled = false
-			button.text = "Level %d\n%d/3 stars" % [i + 1, Progress.get_stars(i)]
+			button.text = "Level %d\n%d/3 ⭐" % [i + 1, Progress.get_stars(i)]
 		else:
 			button.disabled = true
 			if not Progress.has_enough_stars(i):
-				button.text = "Level %d\nLocked (%d stars)" % [i + 1, Progress.get_stars_required(i)]
+				button.text = "Level %d\nLocked (%d ⭐)" % [i + 1, Progress.get_stars_required(i)]
 			else:
 				button.text = "Level %d\nLocked (finish level %d)" % [i + 1, i]
 

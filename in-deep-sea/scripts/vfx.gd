@@ -77,8 +77,8 @@ static func dash_burst(context: Node, center: Vector2, dash_dir: Vector2) -> voi
 	_start(context, p)
 
 
-## 3b) Dash: a trail that follows the player while the dash lasts. Add it as a child of
-## the player once and switch `emitting` on and off.
+## 3b) Speed trail: follows the player while he is fast (or dashing). Add it as a child of
+## the player once and switch `emitting` on and off; set `direction` to the opposite of the movement.
 static func create_dash_trail() -> CPUParticles2D:
 	var p := CPUParticles2D.new()
 	p.emitting = false
@@ -86,8 +86,8 @@ static func create_dash_trail() -> CPUParticles2D:
 	p.lifetime = 0.3
 	p.local_coords = false
 	p.texture = _dot_texture()
-	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	p.emission_rect_extents = Vector2(10, 70)
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
+	p.emission_sphere_radius = 45.0
 	p.direction = Vector2.LEFT
 	p.spread = 8.0
 	p.initial_velocity_min = 10.0

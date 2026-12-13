@@ -186,6 +186,8 @@ const LAND_VFX_MIN_SPEED := 200.0            # slower falls make no landing effe
 const LAND_VFX_MAX_SPEED := 1000.0           # at this speed the landing effect is at full strength
 var grapple_normal := Vector2.UP             # direction of the surface the hook is stuck in
 var dash_trail: CPUParticles2D
+## Above this speed the player leaves a trail of bubbles (walking is 640, jumping 800, dashing 1200)
+@export var trail_speed_threshold := 900.0
 
 var can_cut_jump := false
 
@@ -301,7 +303,8 @@ func _process(delta: float) -> void:
 	var draw_pos := prev_pos.lerp(curr_pos, Engine.get_physics_interpolation_fraction())
 	var interp_offset := draw_pos - global_position
 
-	_update_facing(interp_offset)
+	if not level_finished:
+		_update_facing(interp_offset)   # after the finish the character stops turning too
 	_update_arm_and_rope(delta, interp_offset)
 
 	# --- Dash cooldown bar ---
@@ -356,7 +359,7 @@ func _physics_process(delta: float) -> void:
 
 	var landed := is_on_floor() and not was_on_floor
 	was_on_floor = is_on_floor()
-	if landed and fall_speed > LAND_VFX_MIN_SPEED:
+	if landed and fall_speed > LAND_VFX_MIN_SPEED and not level_finished:
 		var strength := clampf(inverse_lerp(LAND_VFX_MIN_SPEED, LAND_VFX_MAX_SPEED, fall_speed), 0.0, 1.0)
 		Vfx.land(self, global_position + FEET_OFFSET, strength)
 	if landed and not can_dash:
@@ -364,10 +367,13 @@ func _physics_process(delta: float) -> void:
 		can_dash = true
 		dash_ratio_changed.emit(1.0)
 
-	# Dash trail: on while the dash lasts, streaming out behind the player
-	dash_trail.emitting = dash_timer > 0.0
-	if dash_timer > 0.0:
-		dash_trail.direction = Vector2(-signf(dash_direction.x), 0.0)
+	# Speed trail: bubbles keep coming out behind the player while he moves faster than
+	# trail_speed_threshold (a dash counts too), and stop when he slows down
+	var fast := velocity.length() > trail_speed_threshold
+	dash_trail.emitting = (fast or dash_timer > 0.0) and not level_finished
+	if dash_trail.emitting:
+		var trail_dir := velocity if velocity.length() > 1.0 else dash_direction
+		dash_trail.direction = -trail_dir.normalized()
 
 	_handle_collisions()
 	_update_camera(delta)
@@ -390,8 +396,12 @@ func _is_facing_left() -> bool:
 
 # The ONE place that decides which way the character looks. The arm doesn't decide anything
 # on its own: it is mirrored together with the body and limited to the side the body faces.
+# (While hooked the facing is frozen, see the first lines of the function.)
 func _update_facing(interp_offset: Vector2) -> void:
-	var move_input := Input.get_axis("move_left", "move_right")
+	# While hooked the character keeps looking at the side he was looking at when he hooked
+	if is_grappling:
+		return
+	var move_input := _axis("move_left", "move_right")
 	if move_input != 0.0:
 		# Movement input always wins
 		_face_left(move_input < 0.0)
@@ -426,8 +436,10 @@ func _update_arm_aim(delta: float, interp_offset: Vector2) -> void:
 		local_angle = local_aim.angle()
 	var angle := wrapf(PI - local_angle, -PI, PI) if facing_left else local_angle
 
-	# Smooth the aim angle
-	if aim_smoothing_speed > 0.0 and aim_angle_ready:
+	# Smooth the aim angle (after the level is finished the arm stays exactly where it was)
+	if level_finished and aim_angle_ready:
+		angle = aim_angle_smoothed
+	elif aim_smoothing_speed > 0.0 and aim_angle_ready:
 		angle = lerp_angle(aim_angle_smoothed, angle, 1.0 - exp(-aim_smoothing_speed * delta))
 	aim_angle_smoothed = angle
 	aim_angle_ready = true
@@ -479,7 +491,7 @@ func _update_animation() -> void:
 	elif not is_on_floor():
 		# Only play the jump animation after a real jump (not when falling off a ledge)
 		desired = AnimState.AIR if jump_anim_active else AnimState.IDLE
-	elif Input.get_axis("move_left", "move_right") != 0.0:
+	elif _axis("move_left", "move_right") != 0.0:
 		desired = AnimState.RUN
 
 	if desired == anim_state:
@@ -539,9 +551,9 @@ func _update_walking_movement(delta: float) -> void:
 			release_timer -= delta
 		velocity.y += g * delta
 
-	if can_cut_jump and jump_was_pressed and not Input.is_action_pressed("jump") and velocity.y < 0:
+	if can_cut_jump and jump_was_pressed and not _pressed("jump") and velocity.y < 0:
 		release_timer = jump_release_duration
-	jump_was_pressed = Input.is_action_pressed("jump")
+	jump_was_pressed = _pressed("jump")
 
 	if velocity.y >= 0.0:
 		can_cut_jump = false
@@ -551,7 +563,7 @@ func _update_walking_movement(delta: float) -> void:
 	if dash_timer > 0.0:
 		dash_timer -= delta
 	else:
-		var direction := Input.get_axis("move_left", "move_right")
+		var direction := _axis("move_left", "move_right")
 		var current_speed := absf(velocity.x)
 
 		if direction != 0.0 and signf(direction) != signf(velocity.x) and velocity.x != 0.0:
@@ -570,7 +582,7 @@ func _update_walking_movement(delta: float) -> void:
 			var rate = ground_friction if is_on_floor() else air_friction
 			velocity.x = move_toward(velocity.x, 0.0, rate * delta)
 
-	if Input.is_action_just_pressed("jump"):
+	if _just_pressed("jump"):
 		jump_buffer_timer = jump_buffer_time
 
 	if coyote_timer > 0.0 and jump_buffer_timer > 0.0:
@@ -623,7 +635,7 @@ func _update_grapple_movement(delta: float) -> void:
 
 	velocity.y += gravity * swing_gravity_scale * delta
 
-	var adjust := Input.get_axis("reel_in", "reel_out")
+	var adjust := _axis("reel_in", "reel_out")
 	var to_anchor := grapple_anchor - _rope_origin()
 	var dist := to_anchor.length()
 	var rope_dir := to_anchor / dist if dist > 0.001 else Vector2.ZERO
@@ -648,7 +660,7 @@ func _update_grapple_movement(delta: float) -> void:
 			if radial_vel > 0.0:
 				velocity += rope_dir * radial_vel * spring_damping * delta
 
-	var direction := Input.get_axis("move_left", "move_right")
+	var direction := _axis("move_left", "move_right")
 	if direction != 0.0:
 		velocity.x += direction * swing_input_influence * speed * delta
 	else:
@@ -660,20 +672,17 @@ func _update_grapple_movement(delta: float) -> void:
 	if velocity.length() > swing_max_speed:
 		velocity = velocity.normalized() * swing_max_speed
 
-	if dist < 10.0:
-		_release_grapple()
-
 # ============================================================
 #  DASH
 # ============================================================
 
 func _try_dash() -> void:
-	if Input.is_action_just_pressed("dash") and dash_timer <= 0.0 and can_dash:
+	if _just_pressed("dash") and dash_timer <= 0.0 and can_dash:
 		can_dash = false
 		dash_cooldown_total = dash_cooldown_ground if is_on_floor() else dash_cooldown_air
 		dash_cooldown.start(dash_cooldown_total)
 		dash_ratio_changed.emit(0.0)
-		var dir := Vector2(Input.get_axis("move_left", "move_right"), 0.0)
+		var dir := Vector2(_axis("move_left", "move_right"), 0.0)
 		if dir == Vector2.ZERO:
 			dir = Vector2.LEFT if _is_facing_left() else Vector2.RIGHT
 		dash_direction = dir
@@ -695,7 +704,7 @@ func _perform_dash() -> void:
 var grapple_requested := false
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("grapple"):
+	if not level_finished and event.is_action_pressed("grapple"):
 		grapple_requested = true
 
 # The harpoon stays hooked only while the grapple button is held
@@ -704,7 +713,7 @@ func _handle_grapple_input() -> void:
 		grapple_requested = false
 		if not is_grappling:
 			_try_grapple()
-	elif is_grappling and not Input.is_action_pressed("grapple"):
+	elif is_grappling and not _pressed("grapple"):
 		_release_grapple()
 
 func _try_grapple() -> void:
@@ -736,7 +745,7 @@ func _try_grapple() -> void:
 		Vfx.hook_attach(self, grapple_anchor, grapple_normal)
 
 func _release_grapple() -> void:
-	if is_grappling:
+	if is_grappling and not level_finished:
 		Vfx.hook_detach(self, grapple_anchor, grapple_normal)
 	is_grappling = false
 	rope_length = 0.0
@@ -785,10 +794,41 @@ func step_on_trampoline(jump_force: float) -> void:
 	coyote_timer = 0.0
 	jump_buffer_timer = 0.0
 
+# A geyser pushes the player in the direction it points. Only the part of the velocity along
+# that direction is replaced, so an upward geyser behaves exactly like step_on_trampoline
+# (vertical speed replaced, horizontal speed kept), and a sideways one sets the horizontal
+# speed and keeps the vertical one.
+func step_on_geyser(direction: Vector2, force: float) -> void:
+	velocity = velocity - velocity.project(direction) + direction * force
+	jump_anim_active = direction.y < -0.3   # only play the jump animation when pushed upwards
+	can_cut_jump = false
+	release_timer = 0.0
+	coyote_timer = 0.0
+	jump_buffer_timer = 0.0
+
+# Called when the player reaches the end of the level. The character stays visible but is
+# frozen in place (no input, no movement, no effects).
 func collided_with_next_level_portal(_next_level_reference: String) -> void:
+	level_finished = true
+	jump_buffer_timer = 0.0   # a jump that was already buffered must not fire
+	grapple_requested = false
+	dash_trail.emitting = false
+	_release_grapple()        # no effect plays, because level_finished is already set
 	velocity = Vector2.ZERO
+	_update_animation()       # one last update (idle, or the air pose), the physics step won't do it anymore
 	set_physics_process(false)
-	spine.hide()
-	arm_pivot.hide()
-	harpoon.hide()
-	rope.hide()
+
+# ============================================================
+#  INPUT (everything the player presses goes through these, so it can be switched off)
+# ============================================================
+
+var level_finished := false
+
+func _axis(negative_action: StringName, positive_action: StringName) -> float:
+	return 0.0 if level_finished else Input.get_axis(negative_action, positive_action)
+
+func _pressed(action: StringName) -> bool:
+	return false if level_finished else Input.is_action_pressed(action)
+
+func _just_pressed(action: StringName) -> bool:
+	return false if level_finished else Input.is_action_just_pressed(action)

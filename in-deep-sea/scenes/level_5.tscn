@@ -27,376 +27,300 @@ position = Vector2(156, 1415)
 next_level_reference = "uid://esv4e8s4h3q6"
 
 [node name="Full Jumping Geiser" parent="." unique_id=641473488 instance=ExtResource("6_ij176")]
-position = Vector2(1208, 1201)
+position = Vector2(1208, 1221)
 
 [node name="Full Jumping Geiser2" parent="." unique_id=1690657866 instance=ExtResource("6_ij176")]
-position = Vector2(3239, 1201)
+position = Vector2(3239, 1221)
 
 [node name="Full Jumping Geiser3" parent="." unique_id=862037990 instance=ExtResource("6_ij176")]
-position = Vector2(6560, 1180)
-
-[node name="Ourico do mar53" parent="." unique_id=1022729656 instance=ExtResource("3_e224s")]
-position = Vector2(640, 418)
-rotation = 3.1415927
-
-[node name="Ourico do mar54" parent="." unique_id=1843211284 instance=ExtResource("3_e224s")]
-position = Vector2(715, 418)
-rotation = 3.1415927
-
-[node name="Ourico do mar55" parent="." unique_id=1777529840 instance=ExtResource("3_e224s")]
-position = Vector2(792, 420)
-rotation = 3.1415927
-
-[node name="Ourico do mar56" parent="." unique_id=1542822852 instance=ExtResource("3_e224s")]
-position = Vector2(874, 419)
-rotation = 3.1415927
+position = Vector2(6560, 1200)
 
 [node name="Ourico do mar57" parent="." unique_id=1415869466 instance=ExtResource("3_e224s")]
-position = Vector2(954, 421)
+position = Vector2(954, 390)
 rotation = 3.1415927
 
 [node name="Ourico do mar58" parent="." unique_id=687546519 instance=ExtResource("3_e224s")]
-position = Vector2(1032, 420)
+position = Vector2(1032, 389)
 rotation = 3.1415927
 
 [node name="Ourico do mar59" parent="." unique_id=1093590709 instance=ExtResource("3_e224s")]
-position = Vector2(1111, 420)
+position = Vector2(1111, 389)
 rotation = 3.1415927
 
 [node name="Ourico do mar60" parent="." unique_id=257338226 instance=ExtResource("3_e224s")]
-position = Vector2(1184, 418)
+position = Vector2(1184, 387)
 rotation = 3.1415927
 
 [node name="Ourico do mar61" parent="." unique_id=394458571 instance=ExtResource("3_e224s")]
-position = Vector2(1264, 418)
+position = Vector2(1264, 387)
 rotation = 3.1415927
 
 [node name="Ourico do mar62" parent="." unique_id=1514380145 instance=ExtResource("3_e224s")]
-position = Vector2(1341, 420)
+position = Vector2(1341, 389)
 rotation = 3.1415927
 
 [node name="Ourico do mar63" parent="." unique_id=1198647412 instance=ExtResource("3_e224s")]
-position = Vector2(1432, 419)
+position = Vector2(1432, 388)
 rotation = 3.1415927
 
 [node name="Ourico do mar64" parent="." unique_id=1047631093 instance=ExtResource("3_e224s")]
-position = Vector2(1516, 421)
+position = Vector2(1516, 390)
 rotation = 3.1415927
 
 [node name="Ourico do mar65" parent="." unique_id=43627569 instance=ExtResource("3_e224s")]
-position = Vector2(1608, 420)
-rotation = 3.1415927
-
-[node name="Ourico do mar66" parent="." unique_id=419284081 instance=ExtResource("3_e224s")]
-position = Vector2(1688, 420)
-rotation = 3.1415927
-
-[node name="Ourico do mar74" parent="." unique_id=1227975695 instance=ExtResource("3_e224s")]
-position = Vector2(2752, 418)
-rotation = 3.1415927
-
-[node name="Ourico do mar75" parent="." unique_id=760490843 instance=ExtResource("3_e224s")]
-position = Vector2(2825, 418)
-rotation = 3.1415927
-
-[node name="Ourico do mar76" parent="." unique_id=1727481236 instance=ExtResource("3_e224s")]
-position = Vector2(2905, 420)
-rotation = 3.1415927
-
-[node name="Ourico do mar77" parent="." unique_id=803291899 instance=ExtResource("3_e224s")]
-position = Vector2(2984, 419)
-rotation = 3.1415927
-
-[node name="Ourico do mar78" parent="." unique_id=474993872 instance=ExtResource("3_e224s")]
-position = Vector2(3063, 421)
+position = Vector2(1608, 389)
 rotation = 3.1415927
 
 [node name="Ourico do mar79" parent="." unique_id=1570319115 instance=ExtResource("3_e224s")]
-position = Vector2(3144, 420)
+position = Vector2(3144, 389)
 rotation = 3.1415927
 
 [node name="Ourico do mar80" parent="." unique_id=363704716 instance=ExtResource("3_e224s")]
-position = Vector2(3218, 420)
+position = Vector2(3218, 389)
 rotation = 3.1415927
 
 [node name="Ourico do mar81" parent="." unique_id=718410665 instance=ExtResource("3_e224s")]
-position = Vector2(3292, 418)
+position = Vector2(3292, 387)
 rotation = 3.1415927
 
 [node name="Ourico do mar82" parent="." unique_id=110146460 instance=ExtResource("3_e224s")]
-position = Vector2(3362, 418)
+position = Vector2(3362, 387)
 rotation = 3.1415927
 
 [node name="Ourico do mar83" parent="." unique_id=849814292 instance=ExtResource("3_e224s")]
-position = Vector2(3431, 420)
+position = Vector2(3431, 389)
 rotation = 3.1415927
 
 [node name="Ourico do mar84" parent="." unique_id=133111957 instance=ExtResource("3_e224s")]
-position = Vector2(3499, 419)
+position = Vector2(3499, 388)
 rotation = 3.1415927
 
 [node name="Ourico do mar85" parent="." unique_id=2056023563 instance=ExtResource("3_e224s")]
-position = Vector2(3569, 421)
+position = Vector2(3569, 390)
 rotation = 3.1415927
 
 [node name="Ourico do mar86" parent="." unique_id=826827745 instance=ExtResource("3_e224s")]
-position = Vector2(3637, 420)
+position = Vector2(3637, 389)
 rotation = 3.1415927
 
 [node name="Ourico do mar87" parent="." unique_id=643584031 instance=ExtResource("3_e224s")]
-position = Vector2(3703, 420)
+position = Vector2(3703, 389)
 rotation = 3.1415927
 
 [node name="Ourico do mar88" parent="." unique_id=2083553058 instance=ExtResource("3_e224s")]
-position = Vector2(3772, 418)
+position = Vector2(3772, 387)
 rotation = 3.1415927
 
 [node name="Ourico do mar89" parent="." unique_id=1306719921 instance=ExtResource("3_e224s")]
-position = Vector2(3847, 418)
+position = Vector2(3847, 387)
 rotation = 3.1415927
 
 [node name="Ourico do mar90" parent="." unique_id=688838609 instance=ExtResource("3_e224s")]
-position = Vector2(3918, 420)
+position = Vector2(3918, 389)
 rotation = 3.1415927
 
 [node name="Ourico do mar91" parent="." unique_id=831926362 instance=ExtResource("3_e224s")]
-position = Vector2(3989, 419)
-rotation = 3.1415927
-
-[node name="Ourico do mar92" parent="." unique_id=1025901466 instance=ExtResource("3_e224s")]
-position = Vector2(4064, 421)
-rotation = 3.1415927
-
-[node name="Ourico do mar93" parent="." unique_id=69582702 instance=ExtResource("3_e224s")]
-position = Vector2(4129, 420)
-rotation = 3.1415927
-
-[node name="Ourico do mar94" parent="." unique_id=836175820 instance=ExtResource("3_e224s")]
-position = Vector2(6181, 418)
-rotation = 3.1415927
-
-[node name="Ourico do mar95" parent="." unique_id=1618123383 instance=ExtResource("3_e224s")]
-position = Vector2(6254, 418)
+position = Vector2(3989, 388)
 rotation = 3.1415927
 
 [node name="Ourico do mar96" parent="." unique_id=2129219710 instance=ExtResource("3_e224s")]
-position = Vector2(6334, 420)
+position = Vector2(6334, 389)
 rotation = 3.1415927
 
 [node name="Ourico do mar97" parent="." unique_id=1525512285 instance=ExtResource("3_e224s")]
-position = Vector2(6413, 419)
+position = Vector2(6413, 388)
 rotation = 3.1415927
 
 [node name="Ourico do mar98" parent="." unique_id=972973440 instance=ExtResource("3_e224s")]
-position = Vector2(6492, 421)
+position = Vector2(6492, 390)
 rotation = 3.1415927
 
 [node name="Ourico do mar99" parent="." unique_id=554498508 instance=ExtResource("3_e224s")]
-position = Vector2(6573, 420)
+position = Vector2(6573, 389)
 rotation = 3.1415927
 
 [node name="Ourico do mar100" parent="." unique_id=1222106927 instance=ExtResource("3_e224s")]
-position = Vector2(6647, 420)
+position = Vector2(6647, 389)
 rotation = 3.1415927
 
 [node name="Ourico do mar101" parent="." unique_id=841198615 instance=ExtResource("3_e224s")]
-position = Vector2(6721, 418)
+position = Vector2(6721, 387)
 rotation = 3.1415927
 
 [node name="Ourico do mar102" parent="." unique_id=1125496239 instance=ExtResource("3_e224s")]
-position = Vector2(6791, 418)
+position = Vector2(6791, 387)
 rotation = 3.1415927
 
 [node name="Ourico do mar103" parent="." unique_id=1658957575 instance=ExtResource("3_e224s")]
-position = Vector2(6860, 420)
+position = Vector2(6860, 389)
 rotation = 3.1415927
 
 [node name="Ourico do mar104" parent="." unique_id=1778223118 instance=ExtResource("3_e224s")]
-position = Vector2(6928, 419)
+position = Vector2(6928, 388)
 rotation = 3.1415927
 
 [node name="Ourico do mar105" parent="." unique_id=1210251257 instance=ExtResource("3_e224s")]
-position = Vector2(6998, 421)
+position = Vector2(6998, 390)
 rotation = 3.1415927
 
 [node name="Ourico do mar106" parent="." unique_id=1147268524 instance=ExtResource("3_e224s")]
-position = Vector2(7066, 420)
+position = Vector2(7066, 389)
 rotation = 3.1415927
 
 [node name="Ourico do mar107" parent="." unique_id=565597195 instance=ExtResource("3_e224s")]
-position = Vector2(7132, 420)
+position = Vector2(7132, 389)
 rotation = 3.1415927
 
 [node name="Ourico do mar108" parent="." unique_id=1963463780 instance=ExtResource("3_e224s")]
-position = Vector2(7201, 418)
-rotation = 3.1415927
-
-[node name="Ourico do mar109" parent="." unique_id=1221824546 instance=ExtResource("3_e224s")]
-position = Vector2(7276, 418)
-rotation = 3.1415927
-
-[node name="Ourico do mar110" parent="." unique_id=437650742 instance=ExtResource("3_e224s")]
-position = Vector2(7347, 420)
-rotation = 3.1415927
-
-[node name="Ourico do mar111" parent="." unique_id=1683266230 instance=ExtResource("3_e224s")]
-position = Vector2(7418, 419)
-rotation = 3.1415927
-
-[node name="Ourico do mar112" parent="." unique_id=736998779 instance=ExtResource("3_e224s")]
-position = Vector2(7493, 421)
-rotation = 3.1415927
-
-[node name="Ourico do mar113" parent="." unique_id=760312763 instance=ExtResource("3_e224s")]
-position = Vector2(7558, 420)
+position = Vector2(7201, 387)
 rotation = 3.1415927
 
 [node name="Ourico do mar122" parent="." unique_id=1335311252 instance=ExtResource("3_e224s")]
-position = Vector2(8293, 1153)
+position = Vector2(8293, 1198)
 
 [node name="Ourico do mar123" parent="." unique_id=477644152 instance=ExtResource("3_e224s")]
-position = Vector2(8362, 1155)
+position = Vector2(8362, 1200)
 
 [node name="Ourico do mar124" parent="." unique_id=281834220 instance=ExtResource("3_e224s")]
-position = Vector2(8430, 1154)
+position = Vector2(8430, 1199)
 
 [node name="Ourico do mar125" parent="." unique_id=27810579 instance=ExtResource("3_e224s")]
-position = Vector2(8500, 1156)
+position = Vector2(8500, 1201)
 
 [node name="Ourico do mar126" parent="." unique_id=622745918 instance=ExtResource("3_e224s")]
-position = Vector2(8568, 1155)
+position = Vector2(8568, 1200)
 
 [node name="Ourico do mar127" parent="." unique_id=1790695242 instance=ExtResource("3_e224s")]
-position = Vector2(8634, 1155)
+position = Vector2(8634, 1200)
 
 [node name="Ourico do mar128" parent="." unique_id=944035598 instance=ExtResource("3_e224s")]
-position = Vector2(8703, 1153)
+position = Vector2(8703, 1198)
 
 [node name="Ourico do mar129" parent="." unique_id=280058998 instance=ExtResource("3_e224s")]
-position = Vector2(8778, 1153)
+position = Vector2(8778, 1198)
 
 [node name="Ourico do mar130" parent="." unique_id=329450511 instance=ExtResource("3_e224s")]
-position = Vector2(8849, 1155)
+position = Vector2(8849, 1200)
 
 [node name="Ourico do mar131" parent="." unique_id=1145252453 instance=ExtResource("3_e224s")]
-position = Vector2(8920, 1154)
+position = Vector2(8920, 1199)
 
 [node name="Ourico do mar132" parent="." unique_id=2070777431 instance=ExtResource("3_e224s")]
-position = Vector2(8995, 1156)
+position = Vector2(8995, 1201)
 
 [node name="Ourico do mar133" parent="." unique_id=88951928 instance=ExtResource("3_e224s")]
-position = Vector2(9060, 1155)
+position = Vector2(9060, 1200)
 
 [node name="Ourico do mar182" parent="." unique_id=471653994 instance=ExtResource("3_e224s")]
-position = Vector2(5084, 1151)
+position = Vector2(5084, 1196)
 
 [node name="Ourico do mar183" parent="." unique_id=1437237398 instance=ExtResource("3_e224s")]
-position = Vector2(5146, 1149)
+position = Vector2(5146, 1194)
 
 [node name="Ourico do mar184" parent="." unique_id=1121821970 instance=ExtResource("3_e224s")]
-position = Vector2(5212, 1149)
+position = Vector2(5212, 1194)
 
 [node name="Ourico do mar21" parent="." unique_id=764799587 instance=ExtResource("3_e224s")]
-position = Vector2(8915, 1420)
+position = Vector2(8915, 1454)
 
 [node name="Ourico do mar22" parent="." unique_id=904700622 instance=ExtResource("3_e224s")]
-position = Vector2(8807, 1519)
+position = Vector2(8844.001, 1519)
 rotation = 4.712389
 
 [node name="Ourico do mar23" parent="." unique_id=1560521590 instance=ExtResource("3_e224s")]
-position = Vector2(8915, 1624)
+position = Vector2(8915, 1594)
 rotation = 3.1415927
 
 [node name="Ourico do mar24" parent="." unique_id=1983034116 instance=ExtResource("3_e224s")]
-position = Vector2(9019.999, 1525)
+position = Vector2(8982.001, 1525)
 rotation = 1.5707964
 
 [node name="Ourico do mar25" parent="." unique_id=105312093 instance=ExtResource("3_e224s")]
-position = Vector2(6803, 2357)
+position = Vector2(6803, 2375.0002)
 
 [node name="Ourico do mar26" parent="." unique_id=1443715999 instance=ExtResource("3_e224s")]
-position = Vector2(6695, 2456)
+position = Vector2(6737.0005, 2456)
 rotation = 4.712389
 
 [node name="Ourico do mar27" parent="." unique_id=1880608387 instance=ExtResource("3_e224s")]
-position = Vector2(6803, 2561)
+position = Vector2(6803, 2516)
 rotation = 3.1415927
 
 [node name="Ourico do mar28" parent="." unique_id=1352858557 instance=ExtResource("3_e224s")]
-position = Vector2(6907.999, 2462)
+position = Vector2(6869, 2462)
 rotation = 1.5707964
 
 [node name="Ourico do mar29" parent="." unique_id=229445251 instance=ExtResource("3_e224s")]
-position = Vector2(5610, 1431)
+position = Vector2(5610, 1454)
 
 [node name="Ourico do mar30" parent="." unique_id=6841637 instance=ExtResource("3_e224s")]
-position = Vector2(5502, 1530)
+position = Vector2(5537.0005, 1530)
 rotation = 4.712389
 
 [node name="Ourico do mar31" parent="." unique_id=1129682599 instance=ExtResource("3_e224s")]
-position = Vector2(5610, 1635)
+position = Vector2(5610, 1590)
 rotation = 3.1415927
 
 [node name="Ourico do mar32" parent="." unique_id=1286986849 instance=ExtResource("3_e224s")]
-position = Vector2(5714.999, 1536)
+position = Vector2(5675, 1536)
 rotation = 1.5707964
 
 [node name="Ourico do mar33" parent="." unique_id=468621592 instance=ExtResource("3_e224s")]
-position = Vector2(5474, 2614)
+position = Vector2(5474, 2640.0002)
 
 [node name="Ourico do mar34" parent="." unique_id=1611070528 instance=ExtResource("3_e224s")]
-position = Vector2(5366, 2713)
+position = Vector2(5402.0005, 2713)
 rotation = 4.712389
 
 [node name="Ourico do mar35" parent="." unique_id=1185682839 instance=ExtResource("3_e224s")]
-position = Vector2(5474, 2818)
+position = Vector2(5474, 2781.0002)
 rotation = 3.1415927
 
 [node name="Ourico do mar36" parent="." unique_id=220764258 instance=ExtResource("3_e224s")]
-position = Vector2(5578.999, 2719)
+position = Vector2(5546.0005, 2719)
 rotation = 1.5707964
 
 [node name="Ourico do mar37" parent="." unique_id=1731293665 instance=ExtResource("3_e224s")]
-position = Vector2(3631, 1562)
+position = Vector2(3631, 1587.0001)
 
 [node name="Ourico do mar38" parent="." unique_id=1003701290 instance=ExtResource("3_e224s")]
-position = Vector2(3523, 1661)
+position = Vector2(3555.0002, 1661)
 rotation = 4.712389
 
 [node name="Ourico do mar39" parent="." unique_id=1222325596 instance=ExtResource("3_e224s")]
-position = Vector2(3631, 1766)
+position = Vector2(3631, 1721.0001)
 rotation = 3.1415927
 
 [node name="Ourico do mar40" parent="." unique_id=872815757 instance=ExtResource("3_e224s")]
-position = Vector2(3735.999, 1667)
+position = Vector2(3708.0002, 1667)
 rotation = 1.5707964
 
 [node name="Ourico do mar41" parent="." unique_id=960686671 instance=ExtResource("3_e224s")]
-position = Vector2(2177, 2488)
+position = Vector2(2177, 2512)
 
 [node name="Ourico do mar42" parent="." unique_id=2005692065 instance=ExtResource("3_e224s")]
-position = Vector2(2069, 2587)
+position = Vector2(2114, 2587)
 rotation = 4.712389
 
 [node name="Ourico do mar43" parent="." unique_id=1397693424 instance=ExtResource("3_e224s")]
-position = Vector2(2177, 2692)
+position = Vector2(2177, 2651.0002)
 rotation = 3.1415927
 
 [node name="Ourico do mar44" parent="." unique_id=1649507118 instance=ExtResource("3_e224s")]
-position = Vector2(2281.999, 2593)
+position = Vector2(2256.0002, 2593)
 rotation = 1.5707964
 
 [node name="Ourico do mar45" parent="." unique_id=1625466261 instance=ExtResource("3_e224s")]
-position = Vector2(726, 2350)
+position = Vector2(726, 2377.0002)
 
 [node name="Ourico do mar46" parent="." unique_id=579371474 instance=ExtResource("3_e224s")]
-position = Vector2(618, 2449)
+position = Vector2(656.0001, 2449)
 rotation = 4.712389
 
 [node name="Ourico do mar47" parent="." unique_id=1670229587 instance=ExtResource("3_e224s")]
-position = Vector2(726, 2554)
+position = Vector2(726, 2511.0002)
 rotation = 3.1415927
 
 [node name="Ourico do mar48" parent="." unique_id=1945763682 instance=ExtResource("3_e224s")]
-position = Vector2(830.999, 2455)
+position = Vector2(801.00006, 2455)
 rotation = 1.5707964

@@ -1,0 +1,14 @@
+[gd_resource type="TileSet" format=3 uid="uid://qgfb4nu3gqlh"]
+
+[ext_resource type="Texture2D" uid="uid://dpx6xl8ck61mr" path="res://resources/art stuff/Tileset-animais-marinhos-grandes.png" id="1_tjt1q"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2tdxn"]
+texture = ExtResource("1_tjt1q")
+margins = Vector2i(35, 35)
+separation = Vector2i(35, 35)
+texture_region_size = Vector2i(350, 135)
+2:0/0 = 0
+0:0/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_2tdxn")

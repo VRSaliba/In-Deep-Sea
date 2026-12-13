@@ -36,16 +36,16 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Level 3"
 
+[node name="Button Level 4" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=450915417]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Level 4"
+
 [node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1640276650]
 custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
 theme_override_constants/separation = 20
 alignment = 1
-
-[node name="Button Level 4" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=450915417]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Level 4"
 
 [node name="Button Level 5" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=1234739981]
 layout_mode = 2
@@ -57,6 +57,16 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Level 6"
 
+[node name="Button Level 7" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=676975033]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Level 7"
+
+[node name="Button Level 8" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=1188043633]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Level 8"
+
 [node name="Return Button" type="Button" parent="." unique_id=1069278972]
 offset_left = 16.0
 offset_top = 16.0
@@ -66,7 +76,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Go back"
 
-[node name="Stars Label" type="Label" parent="." unique_id=1902441529]
+[node name="Stars Label" type="Label" parent="." unique_id=796408307]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -76,7 +86,7 @@ offset_right = -16.0
 offset_bottom = 48.0
 grow_horizontal = 0
 theme_override_font_sizes/font_size = 24
-text = "Stars: 0"
+text = "0 ⭐"
 horizontal_alignment = 2
 
 [connection signal="pressed" from="Return Button" to="." method="_on_return_button_pressed"]

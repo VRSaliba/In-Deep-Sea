@@ -66,9 +66,9 @@ func has_enough_stars(index: int) -> bool:
 	return get_total_stars() >= get_stars_required(index)
 
 
-## The 2nd level of each set (2, 4, 6...) also needs the 1st one of its set finished.
+## Every level (except the first) needs the previous level finished.
 func is_previous_level_done(index: int) -> bool:
-	if index % LEVELS_PER_SET == 0:
+	if index == 0:
 		return true
 	return is_level_completed(index - 1)
 
@@ -114,6 +114,7 @@ func complete_level(index: int, time: float) -> Dictionary:
 		stars[id] = earned
 	if result["new_best_time"]:
 		best_times[id] = time
+	result["best_time"] = best_times[id]  # the best time after this run (this run's, if it is a new best)
 
 	save_progress()
 	progress_changed.emit()

@@ -7,16 +7,27 @@ extends AnimatableBody2D
 @export var pause_time := 0.5
 @export var loop := false                  # false = ping-pong, true = jump back to first point
 
-@onready var tiles: TileMapLayer = $TileMapLayer
+# The sprite has 6 frames: 0, 1, 2 look to the left and 3, 4, 5 look to the right.
+# One of the 3 looks is picked at random when the platform is created and never changes,
+# the platform only switches between its "left" and "right" version when it turns around.
+const LOOKS_PER_SIDE := 3
+
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var positions: Array[Vector2] = []
 var index := 0
 var step := 1
 var pause_left := 0.0
 
+var look := 0                  # which of the 3 looks this platform has (0..2)
+var facing_right := true
+
 func _ready() -> void:
-	tiles.collision_enabled = false
-	_build_collision()
+	# Same idea as the coral: pick a frame once and keep it
+	animated_sprite.animation = "default"
+	animated_sprite.stop()
+	look = randi_range(0, LOOKS_PER_SIDE - 1)
+	_update_frame()
 
 	if points.size() < 2:
 		push_warning("Moving platform needs at least 2 markers.")
@@ -41,6 +52,15 @@ func _advance() -> void:
 			next = index + step
 	index = next
 
+	# Look toward the next position (a purely vertical move keeps the current side)
+	var dx := positions[index].x - global_position.x
+	if absf(dx) > 0.01:
+		facing_right = dx > 0.0
+		_update_frame()
+
+func _update_frame() -> void:
+	animated_sprite.frame = look + (LOOKS_PER_SIDE if facing_right else 0)
+
 func _physics_process(delta: float) -> void:
 	if pause_left > 0.0:
 		pause_left -= delta
@@ -55,16 +75,3 @@ func _physics_process(delta: float) -> void:
 		if is_end:
 			pause_left = pause_time
 		_advance()
-
-func _build_collision() -> void:
-	for cell in tiles.get_used_cells():
-		var data := tiles.get_cell_tile_data(cell)
-		if data == null:
-			continue
-		var center := tiles.position + tiles.map_to_local(cell)
-		for i in data.get_collision_polygons_count(0):
-			var poly := CollisionPolygon2D.new()
-			poly.polygon = data.get_collision_polygon_points(0, i)
-			poly.position = center
-			poly.one_way_collision = data.is_collision_polygon_one_way(0, i)
-			add_child(poly)

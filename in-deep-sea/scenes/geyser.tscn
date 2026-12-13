@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dfhxghuvtedak"]
 
-[ext_resource type="Script" uid="uid://dhvncpq80yvig" path="res://scripts/geiser.gd" id="1_610ce"]
+[ext_resource type="Script" uid="uid://dhvncpq80yvig" path="res://scripts/geyser.gd" id="1_610ce"]
 [ext_resource type="Texture2D" uid="uid://5ycarioqe1l" path="res://resources/art stuff/Geiser-Etapas-transparente.png" id="2_prf1a"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_610ce"]

@@ -1,12 +1,68 @@
 [gd_scene format=3 uid="uid://bpu33gbmbr212"]
 
 [ext_resource type="Script" uid="uid://6n2w7ty6qbub" path="res://scripts/moving_platform.gd" id="1_1tdcd"]
-[ext_resource type="TileSet" uid="uid://b4udq0ricl888" path="res://resources/art stuff/final_tile_set.tres" id="2_1tdcd"]
+[ext_resource type="Texture2D" uid="uid://dpx6xl8ck61mr" path="res://resources/art stuff/Tileset-animais-marinhos-grandes.png" id="3_afg43"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgg5x"]
+atlas = ExtResource("3_afg43")
+region = Rect2(35, 35, 350, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20ojx"]
+atlas = ExtResource("3_afg43")
+region = Rect2(420, 35, 350, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_st7sd"]
+atlas = ExtResource("3_afg43")
+region = Rect2(805, 35, 350, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpe1g"]
+atlas = ExtResource("3_afg43")
+region = Rect2(35, 205, 350, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0kp66"]
+atlas = ExtResource("3_afg43")
+region = Rect2(420, 205, 350, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o20bn"]
+atlas = ExtResource("3_afg43")
+region = Rect2(805, 205, 350, 135)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x07em"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pgg5x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20ojx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_st7sd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpe1g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0kp66")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o20bn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x07em"]
+size = Vector2(322.6667, 96.66667)
 
 [node name="Moving Platform" type="AnimatableBody2D" unique_id=1446177362]
 scale = Vector2(1.5, 1.5)
 script = ExtResource("1_1tdcd")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1339234178]
-tile_map_data = PackedByteArray(0, 0, 254, 255, 0, 0, 0, 0, 2, 0, 3, 0, 0, 0, 255, 255, 0, 0, 0, 0, 3, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 3, 0, 0, 0, 1, 0, 0, 0, 0, 0, 5, 0, 3, 0, 0, 0)
-tile_set = ExtResource("2_1tdcd")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2095526782]
+sprite_frames = SubResource("SpriteFrames_x07em")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1651909328]
+position = Vector2(5.086263e-06, 3.6666641)
+shape = SubResource("RectangleShape2D_x07em")

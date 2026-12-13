@@ -21,6 +21,7 @@ skeleton_file_res = ExtResource("3_fjrip")
 [node name="Player" type="CharacterBody2D" unique_id=1396639506]
 z_index = 1
 script = ExtResource("1_g2els")
+trail_speed_threshold = 1350.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1084155391]
 position = Vector2(-0.5, -4.5)

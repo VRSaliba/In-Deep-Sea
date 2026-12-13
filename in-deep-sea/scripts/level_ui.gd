@@ -9,6 +9,7 @@ const MAP_SELECTION_SCENE := "uid://ks4llyj7r8e0"
 @onready var dash_bar: ProgressBar = $Root/DashBar
 @onready var end_screen: VBoxContainer = $Root/EndScreen
 @onready var final_time_label: Label = $Root/EndScreen/FinalTimeLabel
+@onready var best_time_label: Label = $Root/EndScreen/BestTimeLabel
 @onready var stars_label: Label = $Root/EndScreen/StarsLabel
 @onready var restart_button: Button = $Root/EndScreen/Buttons/RestartButton
 @onready var map_selection_button: Button = $Root/EndScreen/Buttons/MapSelectionButton
@@ -80,10 +81,18 @@ func show_end_screen(seconds: float, result: Dictionary) -> void:
 	time_label.hide()
 	final_time_label.text = "Time spent on this level: " + format_time(seconds)
 
-	var text := "Stars: %d/3" % result.get("stars", 0)
-	if result.get("new_best_time", false):
-		text += "  (new best time!)"
-	stars_label.text = text
+	# Best time in this level (the level may not be in Progress.LEVELS, then there is none to show)
+	var best: float = result.get("best_time", -1.0)
+	if best >= 0.0:
+		var best_text := "Best time: " + format_time(best)
+		if result.get("new_best_time", false):
+			best_text += "  (new best!)"
+		best_time_label.text = best_text
+		best_time_label.show()
+	else:
+		best_time_label.hide()
+
+	stars_label.text = "%d/3 ⭐" % result.get("stars", 0)
 
 	end_screen.show()
 
