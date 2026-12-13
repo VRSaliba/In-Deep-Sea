@@ -13,12 +13,14 @@ const MAX_STARS := 3
 ## because the save file uses it (you can freely add levels at the end).
 ## times = seconds needed for [3 stars, 2 stars, 1 star]. These are placeholders, tune them!
 const LEVELS: Array[Dictionary] = [
-	{"id": "level_1", "scene": "uid://esv4e8s4h3q6",  "times": [30.0, 45.0, 60.0]},
-	{"id": "level_2", "scene": "uid://1w83hqlrkygx",  "times": [30.0, 45.0, 60.0]},
-	{"id": "level_3", "scene": "uid://bfibno4vuqco2",  "times": [30.0, 45.0, 60.0]},
-	{"id": "level_4", "scene": "uid://g7err3hw88kq", "times": [30.0, 45.0, 60.0]},
-	{"id": "level_5", "scene": "uid://bp4dhjutnry7f",  "times": [30.0, 45.0, 60.0]},
-	{"id": "level_6", "scene": "uid://ku4kt6dr4tfq", "times": [30.0, 45.0, 60.0]},
+	{"id": "level_1", "scene": "uid://esv4e8s4h3q6",  "times": [30.0, 50.0, 70.0]},
+	{"id": "level_2", "scene": "uid://1w83hqlrkygx",  "times": [30.0, 50.0, 70.0]},
+	{"id": "level_3", "scene": "uid://bfibno4vuqco2",  "times": [30.0, 50.0, 70.0]},
+	{"id": "level_4", "scene": "uid://g7err3hw88kq", "times": [30.0, 50.0, 70.0]},
+	{"id": "level_5", "scene": "uid://bp4dhjutnry7f",  "times": [30.0, 50.0, 70.0]},
+	{"id": "level_6", "scene": "uid://bb3r8y47nu31c", "times": [30.0, 50.0, 70.0]},
+	{"id": "level_7", "scene": "uid://m0qe81y5yc6a", "times": [30.0, 50.0, 70.0]},
+	{"id": "level_8", "scene": "uid://ku4kt6dr4tfq", "times": [30.0, 50.0, 70.0]},
 ]
 
 var stars: Dictionary = {}       # level id -> best stars (0..3)

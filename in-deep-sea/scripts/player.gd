@@ -396,10 +396,13 @@ func _is_facing_left() -> bool:
 
 # The ONE place that decides which way the character looks. The arm doesn't decide anything
 # on its own: it is mirrored together with the body and limited to the side the body faces.
-# (While hooked the facing is frozen, see the first lines of the function.)
+# (While hooked it only depends on where the hook is, see the first lines of the function.)
 func _update_facing(interp_offset: Vector2) -> void:
-	# While hooked the character keeps looking at the side he was looking at when he hooked
+	# While hooked the character always looks toward the hook (movement input and dashes don't matter)
 	if is_grappling:
+		var hook_dx := grapple_anchor.x - (global_position.x + interp_offset.x)
+		if absf(hook_dx) > FACING_DEADZONE:
+			_face_left(hook_dx < 0.0)
 		return
 	var move_input := _axis("move_left", "move_right")
 	if move_input != 0.0:
@@ -409,9 +412,8 @@ func _update_facing(interp_offset: Vector2) -> void:
 		# During a dash, face the dash direction
 		_face_left(dash_direction.x < 0.0)
 	else:
-		# Otherwise face the hook (while hooked) or the mouse
-		var target_x := grapple_anchor.x if is_grappling else get_global_mouse_position().x
-		var dx := target_x - (global_position.x + interp_offset.x)
+		# Otherwise face the mouse
+		var dx := get_global_mouse_position().x - (global_position.x + interp_offset.x)
 		if absf(dx) > FACING_DEADZONE:
 			_face_left(dx < 0.0)
 

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dqkkx6p0x8npj"]
 
 [ext_resource type="Script" uid="uid://bpuiy0t6rg26s" path="res://scripts/title_screen.gd" id="1_fgkus"]
+[ext_resource type="Texture2D" uid="uid://dhahd1b5ljym2" path="res://resources/art stuff/title_screen_bg.jpeg" id="2_sa3yf"]
 
 [node name="Title Screen" type="CanvasLayer" unique_id=472597120]
 script = ExtResource("1_fgkus")
@@ -19,12 +20,6 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, -75)
 alignment = 1
 
-[node name="Name Label" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=384291989]
-layout_mode = 2
-theme_override_font_sizes/font_size = 64
-text = "In Deep Sea"
-horizontal_alignment = 1
-
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=152700872]
 layout_mode = 2
 alignment = 1
@@ -39,6 +34,8 @@ alignment = 1
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/VBoxContainer/HBoxContainer" unique_id=24493665]
 custom_minimum_size = Vector2(250, 125)
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(300, 50)
 offset_transform_visual_only = false
 theme_override_constants/separation = 40
 alignment = 1
@@ -53,6 +50,12 @@ icon_alignment = 1
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Exit"
+
+[node name="TitleScreenBg" type="Sprite2D" parent="VBoxContainer" unique_id=175872604]
+z_index = -1
+position = Vector2(576, 324)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("2_sa3yf")
 
 [node name="IdleTimer" type="Timer" parent="." unique_id=1991843708]
 wait_time = 60.0

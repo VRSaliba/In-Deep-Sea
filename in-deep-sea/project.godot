@@ -27,6 +27,11 @@ window/size/mode=4
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[gui]
+
+theme/custom="res://resources/art stuff/wood_button_theme.tres"
+theme/custom_font="uid://dr6kvu6ecif2v"
+
 [input]
 
 move_left={
