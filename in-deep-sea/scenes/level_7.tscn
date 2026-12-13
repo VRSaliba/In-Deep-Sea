@@ -15,11 +15,11 @@ tile_set = ExtResource("1_7itlh")
 navigation_enabled = false
 
 [node name="Label" type="Label" parent="." unique_id=253242976]
-offset_left = 79.0
+offset_left = 241.0
 offset_top = 117.0
-offset_right = 471.0
+offset_right = 633.0
 offset_bottom = 140.0
-text = "UNDER CONSTRUCTION, CHOOSE ANOTHER LEVEL!"
+text = "Time to take a leap of faith!"
 
 [node name="Player" parent="." unique_id=1396639506 instance=ExtResource("2_l1kof")]
 position = Vector2(-181, 309)

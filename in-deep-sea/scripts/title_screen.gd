@@ -18,7 +18,6 @@ func _ready() -> void:
 	idle_timer.timeout.connect(_on_idle_timer_timeout)
 	idle_timer.start()
 	_idle_enabled = true
-	print("[Title screen] idle cutscene in %.0f seconds without input" % idle_timer.wait_time)
 
 
 func _input(event: InputEvent) -> void:
