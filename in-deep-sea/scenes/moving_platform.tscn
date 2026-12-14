@@ -54,15 +54,16 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x07em"]
-size = Vector2(322.6667, 96.66667)
+size = Vector2(360.6667, 94.66667)
 
 [node name="Moving Platform" type="AnimatableBody2D" unique_id=1446177362]
 scale = Vector2(1.5, 1.5)
 script = ExtResource("1_1tdcd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2095526782]
+scale = Vector2(1.2, 1.2)
 sprite_frames = SubResource("SpriteFrames_x07em")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1651909328]
-position = Vector2(5.086263e-06, 3.6666641)
+position = Vector2(-3.666659, -2)
 shape = SubResource("RectangleShape2D_x07em")
